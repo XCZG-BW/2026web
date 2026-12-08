@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="飞盘少年学员成长档案。" />
+<title>学员成长档案 · 飞盘少年 | 青少年户外飞盘俱乐部</title>
+<link rel="stylesheet" href="assets/css/site.css" />
+<link rel="stylesheet" href="assets/css/pages.css" />
+<link rel="stylesheet" href="assets/css/pages/module-2.css" />
+</head>
+<body data-page="module-2">
+
+<header class="header" id="header">
+  <div class="header__inner">
+    <a class="brand" href="index.html" aria-label="飞盘少年 · 青少年户外飞盘俱乐部">
+      <img src="assets/psd/logo.png" width="300" height="54" alt="飞盘少年 · 青少年户外飞盘俱乐部" />
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a class="nav__link" href="index.html" data-nav="home">首页</a>
+      <a class="nav__link" href="about.html" data-nav="about">俱乐部介绍</a>
+      <a class="nav__link" href="courses.html" data-nav="courses">课程与训练</a>
+      <a class="nav__link" href="events.html" data-nav="events">赛事活动</a>
+      <a class="nav__link" href="gear.html" data-nav="gear">装备与场地</a>
+
+      <div class="nav__item" id="moduleItem">
+        <button class="nav__link nav__toggle" id="moduleToggle" type="button"
+                aria-haspopup="true" aria-expanded="false" aria-controls="moduleMenu" data-nav="modules">
+          特色模块
+          <svg class="nav__caret" viewBox="0 0 10 6" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <ul class="submenu" id="moduleMenu" role="menu" aria-label="特色模块">
+          <li role="none">
+            <a class="submenu__item" href="module-1.html" role="menuitemradio" aria-checked="false" data-nav="module-1">
+              特色模块1
+              <svg class="submenu__check" viewBox="0 0 12 10" aria-hidden="true">
+                <path d="M1 5.2 4.2 8.4 11 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+          <li role="none">
+            <a class="submenu__item" href="module-2.html" role="menuitemradio" aria-checked="false" data-nav="module-2">
+              特色模块2
+              <svg class="submenu__check" viewBox="0 0 12 10" aria-hidden="true">
+                <path d="M1 5.2 4.2 8.4 11 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <a class="nav__link" href="join.html" data-nav="join">加入我们</a>
+    </nav>
+
+    <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main class="gr" id="top">
+
+  <!-- ---------- Banner 首屏 · 设计 y=118..780 ---------- -->
+  <section class="gr-sec gr-hero reveal" aria-labelledby="gr-banner-title">
+    <img class="gr-plate" src="assets/psd/growth/01-growth-banner.png" width="1440" height="497" alt="" />
+    <p class="gr-t gr-eyebrow" style="--x:100;--y:98.25;--fs:12;--lift:4;--fw:700;--lh:1.50000;--ls:2.4;--c:#ff9800">GROWTH · PLAYER PROFILE</p>
+    <h1 class="gr-t gr-h1" id="gr-banner-title" style="--x:96.5;--y:134.25;--fs:48;--lift:6;--fw:700;--lh:1.18750;--ls:0;--c:#2b2b2b">学员成长档案</h1>
+    <p class="gr-t" style="--x:98.25;--y:227.25;--fs:16.5;--lift:4;--fw:400;--lh:1.63636;--ls:0;--c:#5a5e64">记录每一次飞盘进步｜追踪训练数据、成长轨迹</p>
+    <a class="gr-btn gr-btn--hero" href="#sample" style="--x:99;--y:301.5;--w:150;--h:48;">
+      <span class="gr-ribbon__body" aria-hidden="true"></span>
+      <span class="gr-ribbon__dot gr-ribbon__dot--l" aria-hidden="true"></span>
+      <span class="gr-ribbon__dot gr-ribbon__dot--r" aria-hidden="true"></span>
+      <span class="gr-t gr-btn__t" style="--x:21;--y:17.25;--fs:15;--lift:3;--fw:700;--lh:1.40000;--ls:0;--c:#ffffff">查看样例档案 →</span>
+    </a>
+  </section>
+
+  <!-- ---------- 档案介绍 · 设计 y=780..1240 ---------- -->
+  <section class="gr-sec gr-intro reveal" aria-labelledby="gr-intro-title">
+    <img class="gr-plate" src="assets/psd/growth/02-growth-intro.png" width="1440" height="345" alt="" />
+    <h2 class="gr-t" id="gr-intro-title" style="--x:98;--y:53.25;--fs:33;--lift:6;--fw:700;--lh:1.31818;--ls:0;--c:#2b2b2b">一份档案，看见整个赛季的成长</h2>
+    <p class="gr-t" style="--x:97;--y:105;--fs:16.5;--lift:5;--fw:400;--lh:1.63636;--ls:0;--c:#787c82">出勤、技术评级、训练笔记、赛事记录与教练评语，全部沉淀在一个链接里</p>
+    <h3 class="gr-t gr-feat-name" style="--x:98;--y:234;--fs:15;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2b2b2b">出勤记录</h3>
+    <p class="gr-t" style="--x:99;--y:264;--fs:12;--lift:4;--fw:400;--lh:1.75000;--ls:0;--c:#5a5e64">签到打卡，缺勤自动提醒</p>
+    <h3 class="gr-t gr-feat-name" style="--x:353.25;--y:234;--fs:15;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2b2b2b">技术评级</h3>
+    <p class="gr-t" style="--x:353.25;--y:264;--fs:12;--lift:4;--fw:400;--lh:1.75000;--ls:0;--c:#5a5e64">接盘、传盘、跑位分级</p>
+    <h3 class="gr-t gr-feat-name" style="--x:607.5;--y:234.75;--fs:15;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2b2b2b">训练笔记</h3>
+    <p class="gr-t" style="--x:607.5;--y:264;--fs:12;--lift:4;--fw:400;--lh:1.75000;--ls:0;--c:#5a5e64">每节课后一条训练要点</p>
+    <h3 class="gr-t gr-feat-name" style="--x:861.75;--y:234.75;--fs:15;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2b2b2b">赛事记录</h3>
+    <p class="gr-t" style="--x:861.75;--y:264;--fs:12;--lift:4;--fw:400;--lh:1.75000;--ls:0;--c:#5a5e64">场次、得分与助攻汇总</p>
+    <h3 class="gr-t gr-feat-name" style="--x:1116;--y:234.75;--fs:15;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2b2b2b">教练评语</h3>
+    <p class="gr-t" style="--x:1115;--y:264;--fs:12;--lift:4;--fw:400;--lh:1.75000;--ls:0;--c:#5a5e64">阶段总结与下步建议</p>
+  </section>
+
+  <!-- ---------- 档案里有什么 · 设计 y=1240..2021 ---------- -->
+  <section class="gr-sec gr-cards reveal" aria-labelledby="gr-cards-title">
+    <img class="gr-plate" src="assets/psd/growth/03-growth-cards.png" width="1440" height="586" alt="" />
+    <h2 class="gr-t" id="gr-cards-title" style="--x:99;--y:60.75;--fs:33;--lift:6;--fw:700;--lh:1.31818;--ls:0;--c:#2b2b2b">档案里有什么</h2>
+    <p class="gr-t" style="--x:97;--y:112.5;--fs:16.5;--lift:5;--fw:400;--lh:1.63636;--ls:0;--c:#787c82">四个模块互相咬合，构成一条完整的成长记录</p>
+    <span class="gr-t gr-cardno" style="--x:324;--y:195.75;--fs:12;--lift:5;--fw:700;--lh:1.50000;--ls:1.2;--c:#ff9800">01</span>
+    <h3 class="gr-t gr-cardtitle" style="--x:123;--y:277.5;--fs:21;--lift:6;--fw:700;--lh:1.42857;--ls:0;--c:#2b2b2b">基础信息</h3>
+    <p class="gr-t" style="--x:122.25;--y:309.75;--fs:13.5;--lift:6;--fw:400;--lh:1.77778;--ls:0;--c:#5a5e64">学员是谁、何时入营</p>
+    <p class="gr-t" style="--x:121.25;--y:352.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">· 学员编号与入营日期</p>
+    <p class="gr-t" style="--x:121.25;--y:382.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">· 年龄组 / 惯用手 / 身高体重</p>
+    <p class="gr-t" style="--x:121.25;--y:412.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">· 紧急联系人与健康备注</p>
+    <span class="gr-t gr-cardno" style="--x:640.5;--y:195.75;--fs:12;--lift:5;--fw:700;--lh:1.50000;--ls:1.2;--c:#ff9800">02</span>
+    <h3 class="gr-t gr-cardtitle" style="--x:438.75;--y:277.5;--fs:21;--lift:5;--fw:700;--lh:1.42857;--ls:0;--c:#2b2b2b">训练打卡</h3>
+    <p class="gr-t" style="--x:438.5;--y:309;--fs:13.5;--lift:5;--fw:400;--lh:1.77778;--ls:0;--c:#5a5e64">出勤、课时与自练记录</p>
+    <p class="gr-t" style="--x:437.75;--y:352.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">· 每次训练签到与课时累计</p>
+    <p class="gr-t" style="--x:437.75;--y:382.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">· 缺勤原因与补课记录</p>
+    <p class="gr-t" style="--x:437.75;--y:412.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">· 家庭自练打卡，每周目标</p>
+    <span class="gr-t gr-cardno" style="--x:957;--y:195.75;--fs:12;--lift:4;--fw:700;--lh:1.50000;--ls:1.2;--c:#ff9800">03</span>
+    <h3 class="gr-t gr-cardtitle" style="--x:756;--y:277.5;--fs:21;--lift:5;--fw:700;--lh:1.42857;--ls:0;--c:#2b2b2b">技术测评</h3>
+    <p class="gr-t" style="--x:755.25;--y:309;--fs:13.5;--lift:5;--fw:400;--lh:1.77778;--ls:0;--c:#5a5e64">三项核心能力，5 分制</p>
+    <p class="gr-t" style="--x:754.25;--y:352.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">· 接盘：稳定性与双手切换</p>
+    <p class="gr-t" style="--x:754.25;--y:382.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">· 传盘：正手 / 反手 / 长传</p>
+    <p class="gr-t" style="--x:754.25;--y:412.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">· 跑位：启动、变向与判断</p>
+    <span class="gr-t gr-cardno" style="--x:1273.5;--y:195.75;--fs:12;--lift:5;--fw:700;--lh:1.50000;--ls:1.2;--c:#ff9800">04</span>
+    <h3 class="gr-t gr-cardtitle" style="--x:1072.5;--y:277.5;--fs:21;--lift:5;--fw:700;--lh:1.42857;--ls:0;--c:#2b2b2b">成长评语</h3>
+    <p class="gr-t" style="--x:1072.5;--y:309.75;--fs:13.5;--lift:6;--fw:400;--lh:1.77778;--ls:0;--c:#5a5e64">教练写的话比分数重要</p>
+    <p class="gr-t" style="--x:1070.75;--y:352.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">· 每 4 周一次阶段评语</p>
+    <p class="gr-t" style="--x:1070.75;--y:382.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">· 下一阶段训练重点</p>
+    <p class="gr-t" style="--x:1070.75;--y:412.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">· 一键导出 PDF 存档</p>
+  </section>
+
+  <!-- ---------- Vue 挂载区：05 样例表格 + 06 FAQ ---------- -->
+  <div class="gr-block reveal">
+    <div id="grApp">
+
+      <!-- ---------- 样例档案预览 · 设计 y=2021..2680 ---------- -->
+      <section class="gr-sec gr-sample" id="sample" aria-labelledby="gr-sample-title">
+        <img class="gr-plate" src="assets/psd/growth/04-growth-sample.png" width="1440" height="494" alt="" />
+        <h2 class="gr-t" id="gr-sample-title" style="--x:98.25;--y:0;--fs:33;--lift:7;--fw:700;--lh:1.31818;--ls:0;--c:#2b2b2b">样例档案预览</h2>
+        <p class="gr-t" style="--x:97.25;--y:51.75;--fs:16.5;--lift:5;--fw:400;--lh:1.63636;--ls:0;--c:#787c82">以一位 U12 学员的 12 周记录为例，看清档案长什么样</p>
+        <div class="gr-table" role="table" aria-label="样例学员档案">
+          <div class="gr-thead" role="row">
+            <span class="gr-t" role="columnheader" style="--x:24;--y:12;--fs:12;--lift:4;--fw:700;--lh:1.75000;--ls:0;--c:#ffffff">学员</span>
+            <span class="gr-t" role="columnheader" style="--x:339;--y:12;--fs:12;--lift:5;--fw:700;--lh:1.75000;--ls:0;--c:#ffffff">等级</span>
+            <label class="gr-t gr-sort" role="columnheader" style="--x:519;--y:12;--fs:12;--lift:5;--fw:700;--lh:1.75000;--ls:0;--c:#ffffff"><input class="gr-sort__in" type="radio" name="grSort" value="catch" v-model="sortKey" @click="onSort('catch', $event)" />接盘</label>
+            <label class="gr-t gr-sort" role="columnheader" style="--x:699;--y:12;--fs:12;--lift:5;--fw:700;--lh:1.75000;--ls:0;--c:#ffffff"><input class="gr-sort__in" type="radio" name="grSort" value="throw" v-model="sortKey" @click="onSort('throw', $event)" />传盘</label>
+            <label class="gr-t gr-sort" role="columnheader" style="--x:879;--y:12;--fs:12;--lift:5;--fw:700;--lh:1.75000;--ls:0;--c:#ffffff"><input class="gr-sort__in" type="radio" name="grSort" value="move" v-model="sortKey" @click="onSort('move', $event)" />跑位</label>
+            <label class="gr-t gr-sort" role="columnheader" style="--x:1059;--y:12;--fs:12;--lift:5;--fw:700;--lh:1.75000;--ls:0;--c:#ffffff"><input class="gr-sort__in" type="radio" name="grSort" value="hours" v-model="sortKey" @click="onSort('hours', $event)" />本月训练时长</label>
+          </div>
+          <div class="gr-tbody gr-tbody--static">
+            <div class="gr-tr" role="row" v-if="false">
+              <span class="gr-t" role="cell" style="--x:24;--y:16.5;--fs:13.5;--lift:5;--fw:700;--lh:1.77778;--ls:0;--c:#3c4046">林一诺 · U12</span>
+              <span class="gr-tag" style="--x:339;--y:16.5;--w:72;--h:24;" aria-hidden="true"><i class="gr-tag__body"></i><i class="gr-tag__dot gr-tag__dot--l"></i><i class="gr-tag__dot gr-tag__dot--r"></i></span>
+              <span class="gr-t" role="cell" style="--x:348;--y:19.5;--fs:12;--lift:3;--fw:400;--lh:1.50000;--ls:0;--c:#1b5e20">A2 进阶</span>
+              <span class="gr-bar" style="--x:519;--y:25.5;--w:60;--h:6;" aria-hidden="true"><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star"></i></span>
+              <span class="gr-t" role="cell" style="--x:609;--y:17.25;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">4.0</span>
+              <span class="gr-bar" style="--x:699;--y:25.5;--w:60;--h:6;" aria-hidden="true"><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star"></i></span>
+              <span class="gr-t" role="cell" style="--x:788.75;--y:17.25;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">3.5</span>
+              <span class="gr-bar" style="--x:879;--y:25.5;--w:60;--h:6;" aria-hidden="true"><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star"></i></span>
+              <span class="gr-t" role="cell" style="--x:969;--y:17.25;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">4.0</span>
+              <span class="gr-t" role="cell" style="--x:1058;--y:17.25;--fs:13.5;--lift:6;--fw:700;--lh:1.77778;--ls:0;--c:#2b2b2b">18.5 小时</span>
+            </div>
+            <div class="gr-tr" role="row" v-if="false">
+              <span class="gr-t" role="cell" style="--x:23;--y:16.5;--fs:13.5;--lift:5;--fw:700;--lh:1.77778;--ls:0;--c:#3c4046">陈子昂 · U10</span>
+              <span class="gr-tag" style="--x:339;--y:16.5;--w:72;--h:24;" aria-hidden="true"><i class="gr-tag__body"></i><i class="gr-tag__dot gr-tag__dot--l"></i><i class="gr-tag__dot gr-tag__dot--r"></i></span>
+              <span class="gr-t" role="cell" style="--x:347;--y:19.5;--fs:12;--lift:3;--fw:400;--lh:1.50000;--ls:0;--c:#1b5e20">B1 基础</span>
+              <span class="gr-bar" style="--x:519;--y:25.5;--w:60;--h:6;" aria-hidden="true"><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star"></i><i class="gr-star"></i></span>
+              <span class="gr-t" role="cell" style="--x:608.75;--y:17.25;--fs:12;--lift:6;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">3.0</span>
+              <span class="gr-bar" style="--x:699;--y:25.5;--w:60;--h:6;" aria-hidden="true"><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star"></i><i class="gr-star"></i></span>
+              <span class="gr-t" role="cell" style="--x:788.75;--y:17.25;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">2.5</span>
+              <span class="gr-bar" style="--x:879;--y:25.5;--w:60;--h:6;" aria-hidden="true"><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star"></i><i class="gr-star"></i></span>
+              <span class="gr-t" role="cell" style="--x:968.75;--y:17.25;--fs:12;--lift:6;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">3.0</span>
+              <span class="gr-t" role="cell" style="--x:1058;--y:17.25;--fs:13.5;--lift:6;--fw:700;--lh:1.77778;--ls:0;--c:#2b2b2b">12.0 小时</span>
+            </div>
+            <div class="gr-tr" role="row" v-if="false">
+              <span class="gr-t" role="cell" style="--x:24;--y:17.25;--fs:13.5;--lift:6;--fw:700;--lh:1.77778;--ls:0;--c:#3c4046">赵敏行 · U14</span>
+              <span class="gr-tag" style="--x:339;--y:16.5;--w:72;--h:24;" aria-hidden="true"><i class="gr-tag__body"></i><i class="gr-tag__dot gr-tag__dot--l"></i><i class="gr-tag__dot gr-tag__dot--r"></i></span>
+              <span class="gr-t" role="cell" style="--x:348;--y:19.5;--fs:12;--lift:3;--fw:400;--lh:1.50000;--ls:0;--c:#1b5e20">A3 精英</span>
+              <span class="gr-bar" style="--x:519;--y:25.5;--w:60;--h:6;" aria-hidden="true"><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i></span>
+              <span class="gr-t" role="cell" style="--x:608.75;--y:17.25;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">5.0</span>
+              <span class="gr-bar" style="--x:699;--y:25.5;--w:60;--h:6;" aria-hidden="true"><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i></span>
+              <span class="gr-t" role="cell" style="--x:789;--y:18;--fs:12;--lift:6;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">4.5</span>
+              <span class="gr-bar" style="--x:879;--y:25.5;--w:60;--h:6;" aria-hidden="true"><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star"></i></span>
+              <span class="gr-t" role="cell" style="--x:969;--y:17.25;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">4.0</span>
+              <span class="gr-t" role="cell" style="--x:1058.75;--y:17.25;--fs:13.5;--lift:6;--fw:700;--lh:1.77778;--ls:0;--c:#2b2b2b">24.0 小时</span>
+            </div>
+            <div class="gr-tr" role="row" v-if="false">
+              <span class="gr-t" role="cell" style="--x:24;--y:17.25;--fs:13.5;--lift:5;--fw:700;--lh:1.77778;--ls:0;--c:#3c4046">周乐言 · U12</span>
+              <span class="gr-tag" style="--x:339;--y:16.5;--w:72;--h:24;" aria-hidden="true"><i class="gr-tag__body"></i><i class="gr-tag__dot gr-tag__dot--l"></i><i class="gr-tag__dot gr-tag__dot--r"></i></span>
+              <span class="gr-t" role="cell" style="--x:348;--y:19.5;--fs:12;--lift:3;--fw:400;--lh:1.50000;--ls:0;--c:#1b5e20">A1 入门</span>
+              <span class="gr-bar" style="--x:519;--y:25.5;--w:60;--h:6;" aria-hidden="true"><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star"></i><i class="gr-star"></i></span>
+              <span class="gr-t" role="cell" style="--x:608.75;--y:17.25;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">2.5</span>
+              <span class="gr-bar" style="--x:699;--y:25.5;--w:60;--h:6;" aria-hidden="true"><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star"></i><i class="gr-star"></i></span>
+              <span class="gr-t" role="cell" style="--x:788.75;--y:17.25;--fs:12;--lift:6;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">3.0</span>
+              <span class="gr-bar" style="--x:879;--y:25.5;--w:60;--h:6;" aria-hidden="true"><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star is-on"></i><i class="gr-star"></i><i class="gr-star"></i></span>
+              <span class="gr-t" role="cell" style="--x:968.75;--y:17.25;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">2.5</span>
+              <span class="gr-t" role="cell" style="--x:1059;--y:17.25;--fs:13.5;--lift:6;--fw:700;--lh:1.77778;--ls:0;--c:#2b2b2b">9.5 小时</span>
+            </div>
+          </div>
+          <div class="gr-tbody">
+            <template v-for="r in sortedRows" :key="r.key">
+              <div class="gr-tr" role="row">
+                <span class="gr-t" role="cell" :style="r.nameS" v-text="r.name"></span>
+                <span class="gr-tag" :style="r.tagS" aria-hidden="true"><i class="gr-tag__body"></i><i class="gr-tag__dot gr-tag__dot--l"></i><i class="gr-tag__dot gr-tag__dot--r"></i></span>
+                <span class="gr-t" role="cell" :style="r.levelS" v-text="r.level"></span>
+                <span class="gr-bar" :style="r.bar1S" aria-hidden="true"><i v-for="n in 5" :key="n" class="gr-star" :class="{ 'is-on': n <= r.c1f }"></i></span>
+                <span class="gr-t" role="cell" :style="r.v1S" v-text="r.v1"></span>
+                <span class="gr-bar" :style="r.bar2S" aria-hidden="true"><i v-for="n in 5" :key="n" class="gr-star" :class="{ 'is-on': n <= r.c2f }"></i></span>
+                <span class="gr-t" role="cell" :style="r.v2S" v-text="r.v2"></span>
+                <span class="gr-bar" :style="r.bar3S" aria-hidden="true"><i v-for="n in 5" :key="n" class="gr-star" :class="{ 'is-on': n <= r.c3f }"></i></span>
+                <span class="gr-t" role="cell" :style="r.v3S" v-text="r.v3"></span>
+                <span class="gr-t" role="cell" :style="r.hoursS" v-text="r.hours"></span>
+              </div>
+            </template>
+          </div>
+        </div>
+        <template v-if="sortKey"><p class="gr-sorthint" aria-live="polite" v-text="hint"></p></template>
+        <p class="gr-t gr-note" style="--x:98;--y:416.25;--fs:10.5;--lift:2;--fw:400;--lh:1.57143;--ls:0;--c:#787c82">评分为 5 分制，由主教练每 4 周录入；完整档案含历史曲线与训练笔记</p>
+      </section>
+
+      <!-- ---------- 档案 FAQ · 设计 y=2680..3460 ---------- -->
+      <section class="gr-sec gr-faqsec" aria-labelledby="gr-faq-title">
+        <img class="gr-plate" src="assets/psd/growth/05-growth-faq.png" width="1440" height="585" alt="" />
+        <h2 class="gr-t" id="gr-faq-title" style="--x:99;--y:60.75;--fs:33;--lift:6;--fw:700;--lh:1.31818;--ls:0;--c:#2b2b2b">档案使用 FAQ</h2>
+        <p class="gr-t" style="--x:98.25;--y:112.5;--fs:16.5;--lift:5;--fw:400;--lh:1.63636;--ls:0;--c:#787c82">家长和学员最常问的 6 个问题</p>
+        <div class="gr-faq" style="--x:99;--y:165;--w:609;--h:112.5;" v-if="false">
+          <span class="gr-t gr-faq__q" style="--x:31.5;--y:27.75;--fs:12;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2e7d32">Q1</span>
+          <span class="gr-t gr-faq__qtext" style="--x:78;--y:20.25;--fs:15;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2b2b2b">档案是纸质的还是电子的？</span>
+          <p class="gr-t gr-faq__a" style="--x:76.25;--y:49.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#5a5e64">电子档案，一个链接，手机电脑都能打开。</p>
+        </div>
+        <div class="gr-faq" style="--x:732;--y:165;--w:609;--h:112.5;" v-if="false">
+          <span class="gr-t gr-faq__q" style="--x:31.5;--y:27.75;--fs:12;--lift:5;--fw:700;--lh:1.50000;--ls:0;--c:#2e7d32">Q2</span>
+          <span class="gr-t gr-faq__qtext" style="--x:78;--y:20.25;--fs:15;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2b2b2b">谁可以查看孩子的档案？</span>
+          <p class="gr-t gr-faq__a" style="--x:77.25;--y:49.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#5a5e64">家长与主教练可见，不对外公开。</p>
+        </div>
+        <div class="gr-faq" style="--x:99;--y:295.5;--w:609;--h:112.5;" v-if="false">
+          <span class="gr-t gr-faq__q" style="--x:31.5;--y:27.75;--fs:12;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2e7d32">Q3</span>
+          <span class="gr-t gr-faq__qtext" style="--x:77.25;--y:19.5;--fs:15;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2b2b2b">多久更新一次数据？</span>
+          <p class="gr-t gr-faq__a" style="--x:78;--y:49.5;--fs:12;--lift:4;--fw:400;--lh:1.75000;--ls:0;--c:#5a5e64">课后 24 小时录出勤，技术评级每 4 周更新。</p>
+        </div>
+        <div class="gr-faq" style="--x:732;--y:295.5;--w:609;--h:112.5;" v-if="false">
+          <span class="gr-t gr-faq__q" style="--x:31.5;--y:27.75;--fs:12;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2e7d32">Q4</span>
+          <span class="gr-t gr-faq__qtext" style="--x:77;--y:20.25;--fs:15;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2b2b2b">中途转班或退出，档案还在吗？</span>
+          <p class="gr-t gr-faq__a" style="--x:78;--y:49.5;--fs:12;--lift:4;--fw:400;--lh:1.75000;--ls:0;--c:#5a5e64">保留 24 个月，可随时导出 PDF。</p>
+        </div>
+        <div class="gr-faq" style="--x:99;--y:426;--w:609;--h:112.5;" v-if="false">
+          <span class="gr-t gr-faq__q" style="--x:31.5;--y:27.75;--fs:12;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2e7d32">Q5</span>
+          <span class="gr-t gr-faq__qtext" style="--x:78;--y:20.25;--fs:15;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2b2b2b">打分会不会给孩子压力？</span>
+          <p class="gr-t gr-faq__a" style="--x:77.25;--y:49.5;--fs:12;--lift:5;--fw:400;--lh:1.75000;--ls:0;--c:#5a5e64">只用于定训练计划，不排名、不公示。</p>
+        </div>
+        <div class="gr-faq" style="--x:732;--y:426;--w:609;--h:112.5;" v-if="false">
+          <span class="gr-t gr-faq__q" style="--x:31.5;--y:27.75;--fs:12;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2e7d32">Q6</span>
+          <span class="gr-t gr-faq__qtext" style="--x:77.25;--y:19.5;--fs:15;--lift:4;--fw:700;--lh:1.50000;--ls:0;--c:#2b2b2b">开通需要额外付费吗？</span>
+          <p class="gr-t gr-faq__a" style="--x:78;--y:49.5;--fs:12;--lift:4;--fw:400;--lh:1.75000;--ls:0;--c:#5a5e64">在册学员首次开通免费。</p>
+        </div>
+        <template v-for="(f, i) in faq" :key="f.key">
+          <div class="gr-faq" :style="f.cardS">
+            <button class="gr-faq__hit" type="button" :aria-expanded="f.open ? 'true' : 'false'" :aria-controls="'gr-a-' + f.key" @click="toggleFaq(i)"><span class="sr-only" v-text="(f.open ? '收起：' : '展开：') + f.question"></span></button>
+            <span class="gr-t gr-faq__q" :style="f.qS" v-text="f.q"></span>
+            <span class="gr-t gr-faq__qtext" :style="f.questionS" v-text="f.question"></span>
+            <p class="gr-t gr-faq__a" :style="f.answerS" :id="'gr-a-' + f.key" v-if="f.open" v-text="f.answer"></p>
+          </div>
+        </template>
+      </section>
+    </div>
+  </div>
+
+  <!-- ---------- 开通申请 · 设计 y=3460..4000 ---------- -->
+  <section class="gr-sec gr-cta reveal" aria-labelledby="gr-cta-title">
+    <img class="gr-plate" src="assets/psd/growth/06-growth-open.png" width="1440" height="405" alt="" />
+    <h2 class="gr-t" id="gr-cta-title" style="--x:98.25;--y:97.5;--fs:33;--lift:6;--fw:700;--lh:1.31818;--ls:0;--c:#ffffff">现在开通学员成长档案</h2>
+    <p class="gr-t" style="--x:98.25;--y:156;--fs:15;--lift:5;--fw:400;--lh:1.70000;--ls:0;--c:#ffffff">首次开通免费，3 分钟完成，历史数据随时可导出</p>
+    <p class="gr-t" style="--x:116.25;--y:204;--fs:13.5;--lift:5;--fw:400;--lh:1.77778;--ls:0;--c:#e8f3e9">与课包同步开通，无需额外操作</p>
+    <p class="gr-t" style="--x:116.25;--y:234;--fs:13.5;--lift:5;--fw:400;--lh:1.77778;--ls:0;--c:#e8f3e9">家长端随时查看，训练当天可见</p>
+    <p class="gr-t" style="--x:117;--y:264;--fs:13.5;--lift:5;--fw:400;--lh:1.77778;--ls:0;--c:#e8f3e9">支持导出 PDF 成长报告</p>
+    <h3 class="gr-t" style="--x:909;--y:105;--fs:18;--lift:3;--fw:700;--lh:1.41667;--ls:0;--c:#2b2b2b">预约开通</h3>
+    <p class="gr-t" style="--x:908.25;--y:138;--fs:12;--lift:4;--fw:400;--lh:1.75000;--ls:0;--c:#787c82">留下联系方式，1 个工作日内联系你</p>
+    <a class="gr-btn gr-btn--cta" href="join.html" style="--x:909;--y:174;--w:408;--h:48;">
+      <span class="gr-ribbon__body" aria-hidden="true"></span>
+      <span class="gr-ribbon__dot gr-ribbon__dot--l" aria-hidden="true"></span>
+      <span class="gr-ribbon__dot gr-ribbon__dot--r" aria-hidden="true"></span>
+      <span class="gr-t gr-btn__t" style="--x:159;--y:17.25;--fs:15;--lift:3;--fw:700;--lh:1.40000;--ls:0;--c:#ffffff">预约开通档案</span>
+    </a>
+    <p class="gr-t" style="--x:908;--y:238.5;--fs:10.5;--lift:3;--fw:400;--lh:1.57143;--ls:0;--c:#787c82">已有账号？直接登录查看</p>
+  </section>
+</main>
+
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer__rule"></div>
+    <p class="footer__links">
+      友情链接
+      <a href="about.html">俱乐部介绍</a><span>|</span>
+      <a href="courses.html">课程与训练</a><span>|</span>
+      <a href="events.html">赛事活动</a><span>|</span>
+      <a href="gear.html">装备与场地</a><span>|</span>
+      <a href="module-1.html">特色模块</a>
+    </p>
+    <p class="footer__row"><span>电话 400-123-4567</span><span>邮箱 hello@frisbee-youth.club</span></p>
+    <p class="footer__addr">地址 青少年户外运动中心</p>
+    <p class="footer__copy">© 2026 飞盘少年 · 青少年户外飞盘俱乐部 版权所有</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/vendor/vue3.js"></script>
+<script src="assets/js/pages/module-2.js"></script>
+</body>
+</html>

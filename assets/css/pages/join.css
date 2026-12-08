@@ -1,0 +1,435 @@
+@charset "UTF-8";
+
+/* =========================================================================
+   加入我们页（按 飞盘少年-加入我们.psd 还原 · 1440 设计稿）
+   -------------------------------------------------------------------------
+   坐标体系：--x / --y / --fs / --lift 都是 PSD 里的像素值（纯数字），
+   由 --s 统一换算成当前宽度下的长度：
+        --s = min(100vw, 1440px) / 1440   →  1440 宽时 --s 正好是 1px
+   文字定位：--x / --y 是 PSD 文字层的「墨迹框」左边与顶边。CSS 的 top 是
+   行盒顶边而不是墨迹顶边，两者差 --lift（逐条实测，见 _psd-work 标定脚本）。
+   --lh / --ls 逐条从 PSD 读出（本稿 Leading/字号 从 1.25 到 1.85 不等，
+   不要用一个全局值）。
+
+   形状：按钮 / 标签胶囊 / 图标方块 / 流程圆底 / 序号圈 / 输入框 / 选项 /
+   提交按钮 / Q&A 卡片 / 折叠圆钮全部用 CSS 画，底图里没有它们的像素，
+   高 DPI 与缩放时不会有位图毛边。插图、卡片、渐变遮罩留在底图里。
+   动效参数集中在下面 :root 里。
+   ========================================================================= */
+:root {
+  --jo-reveal-dur: 0.75s;                     /* 区块入场时长（与 .reveal 一致） */
+  --jo-reveal-shift: 18px;                    /* 入场位移 */
+  --jo-reveal-stagger: 0.07s;                 /* 逐个区块的延迟步长（join.js 读取） */
+  --jo-hover-dur: 0.26s;                      /* 悬停时长 */
+  --jo-ease: cubic-bezier(0.22, 0.68, 0.24, 1);
+
+  --jo-orange: #f57c1f;
+  --jo-ink: #17384b;
+  --jo-field-line: #dce8f1;
+  --jo-blue: #2e86c8;
+}
+
+/* ---------- 页面主体 ---------- */
+.jo {
+  --s: calc(min(100vw, 1440px) / 1440);
+  width: min(100vw, 1440px);
+  margin-inline: auto;
+  background: #fff;
+  overflow: hidden;              /* 老浏览器兜底：右侧出血裁掉 */
+  overflow: clip;                /* 只裁切、不生成滚动容器（否则锚点会滚动整页容器） */
+}
+
+.jo-sec {
+  position: relative;
+  scroll-margin-top: 90px;       /* 吸顶导航高度，锚点跳转不被挡住 */
+}
+
+.jo-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 区块之间的纯白缝 */
+.jo-gap {
+  height: calc(var(--g) * var(--s));
+  background: #fff;
+}
+
+/* 没有底图的区块：高度写死 */
+.jo-flow {
+  height: calc(257 * var(--s));
+}
+
+/* ---------- 设计稿里的文字（真实 DOM，按 PSD 墨迹框绝对定位） ---------- */
+.jo-t {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc((var(--y) - var(--lift)) * var(--s));
+  margin: 0;
+  font-size: calc(var(--fs) * var(--s));
+  line-height: var(--lh, 1.8);   /* = PSD Leading / FontSize，逐条标定 */
+  letter-spacing: calc(var(--ls, 0) * var(--s));
+  font-weight: var(--fw, 400);
+  color: var(--c, #1f2937);
+  white-space: pre;              /* 保留双空格；多行用 <br /> 断 */
+}
+
+/* 居中的文字：--x 给的是排版盒中心 */
+.jo-t--c {
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+/* ---------- 由 CSS 重绘的形状 ---------- */
+.jo-shape {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+  box-sizing: border-box;
+}
+
+/* Banner 主按钮（170×50，方角，与 PSD 一致） */
+.jo-cta {
+  position: absolute;
+  left: calc(100 * var(--s));
+  top: calc(276 * var(--s));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(170 * var(--s));
+  height: calc(50 * var(--s));
+  background: var(--jo-orange);
+  color: #fff;
+  font-size: calc(17 * var(--s));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  transition: background var(--jo-hover-dur) var(--jo-ease),
+    transform 0.3s var(--jo-ease), box-shadow 0.3s var(--jo-ease);
+}
+
+.jo-cta:hover {
+  background: #ec6f0e;
+  transform: translateY(calc(-2 * var(--s)));
+  box-shadow: 0 calc(12 * var(--s)) calc(24 * var(--s)) calc(-10 * var(--s)) rgba(245, 124, 31, 0.7);
+}
+
+/* 招募卡片上的小标签胶囊 */
+.jo-tag {
+  border-radius: 999px;
+  background: #e4f3fd;
+}
+
+/* 福利卡的图标方块 */
+.jo-sq {
+  border-radius: calc(8 * var(--s));
+  background: #eef6dc;
+}
+
+.jo-icon {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+}
+
+/* 报名流程：浅蓝大圆 + 绿色描边序号圈 */
+.jo-circle {
+  border-radius: 50%;
+  background: #eaf6fd;
+}
+
+.jo-numring {
+  border: calc(2 * var(--s)) solid #8dc63f;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* ---------- 报名表单 ---------- */
+.jo-field {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+  box-sizing: border-box;
+}
+
+.jo-field input {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 calc(14 * var(--s));
+  border: 1px solid var(--jo-field-line);
+  border-radius: calc(4 * var(--s));
+  background: #fcfeff;
+  color: #2b3a45;
+  font-family: inherit;
+  font-size: calc(14 * var(--s));
+  line-height: normal;
+  transition: border-color 0.2s var(--jo-ease), box-shadow 0.2s var(--jo-ease);
+}
+
+.jo-field input::placeholder {
+  color: #aebdc8;
+}
+
+.jo-field input:hover {
+  border-color: #b9d3e6;
+}
+
+.jo-field input:focus {
+  outline: none;
+  border-color: var(--jo-blue);
+  box-shadow: 0 0 0 calc(3 * var(--s)) rgba(46, 134, 200, 0.16);
+}
+
+.jo-opt {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+  box-sizing: border-box;
+  border: 1px solid var(--jo-field-line);
+  border-radius: calc(4 * var(--s));
+  background: #fcfeff;
+  font-size: calc(13 * var(--s));
+  line-height: 1;
+  color: #5c6b77;
+  cursor: pointer;
+  transition: border-color 0.18s var(--jo-ease), background 0.18s var(--jo-ease),
+    color 0.18s var(--jo-ease);
+}
+
+.jo-opt input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.jo-opt:hover {
+  border-color: #b9d3e6;
+}
+
+.jo-opt:has(input:checked) {
+  border-color: var(--jo-blue);
+  background: #eaf6fd;
+  color: var(--jo-ink);
+  font-weight: 700;
+}
+
+.jo-opt:has(input:focus-visible) {
+  outline: 2px solid var(--jo-blue);
+  outline-offset: calc(2 * var(--s));
+}
+
+.jo-submit {
+  position: absolute;
+  left: calc(297 * var(--s));
+  top: calc(393 * var(--s));
+  width: calc(230 * var(--s));
+  height: calc(46 * var(--s));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: calc(4 * var(--s));
+  background: var(--jo-orange);
+  color: #fff;
+  font-family: inherit;
+  font-size: calc(14.5 * var(--s));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: calc(0.58 * var(--s));
+  cursor: pointer;
+  transition: background 0.2s var(--jo-ease), transform 0.2s var(--jo-ease);
+}
+
+.jo-submit:hover {
+  background: #ec6f0e;
+  transform: translateY(calc(-1 * var(--s)));
+}
+
+.jo-submit:active {
+  transform: none;
+}
+
+/* 提交反馈（前端提示，不占设计稿版面） */
+.jo-status {
+  position: absolute;
+  left: calc(720 * var(--s));
+  top: calc(337 * var(--s));
+  width: calc(440 * var(--s));
+  margin: 0;
+  font-size: calc(12 * var(--s));
+  line-height: 1.55;
+  color: #2e86c8;
+  white-space: normal;
+}
+
+.jo-status.is-error {
+  color: #c0392b;
+}
+
+/* ---------- 常见 Q&A（可展开的手风琴，默认第一条展开） ---------- */
+.jo-qa {
+  padding-top: calc(81 * var(--s));
+  padding-bottom: calc(33 * var(--s));
+}
+
+.jo-qa__list {
+  width: calc(1240 * var(--s));
+  margin-left: calc(100 * var(--s));
+}
+
+.jo-qa__item {
+  box-sizing: border-box;
+  border: 1px solid #e9f0f5;
+  border-radius: calc(7 * var(--s));
+  background: #fcfeff;
+  overflow: hidden;
+}
+
+.jo-qa__item + .jo-qa__item {
+  margin-top: calc(9 * var(--s));
+}
+
+.jo-qa__item.is-open {
+  border-color: #d9ebf6;
+  background: #fcfeff;
+}
+
+.jo-qa__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(16 * var(--s));
+  width: 100%;
+  height: calc(55 * var(--s));
+  margin: 0;
+  padding: 0 calc(22 * var(--s)) 0 calc(37 * var(--s));
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jo-qa__qt {
+  font-size: calc(15 * var(--s));
+  line-height: 1.8;
+  font-weight: 700;
+  color: #2e3e49;
+}
+
+/* 折叠圆钮：22px，浅蓝底，+/− 用两条伪元素画 */
+.jo-qa__icon {
+  position: relative;
+  flex: 0 0 auto;
+  margin-top: calc(-1 * var(--s));   /* PSD 圆钮墨迹顶 2348：flex 居中会落在 2348.5 */
+  width: calc(22 * var(--s));
+  height: calc(22 * var(--s));
+  border-radius: 50%;
+  background: #eaf6fd;
+  transition: background 0.2s var(--jo-ease);
+}
+
+.jo-qa__icon::before,
+.jo-qa__icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(10 * var(--s));
+  height: calc(2 * var(--s));
+  margin-left: calc(-5 * var(--s));
+  margin-top: calc(-1 * var(--s));
+  background: #4e86ab;
+}
+
+.jo-qa__icon::after {
+  transform: rotate(90deg);
+  transition: transform 0.24s var(--jo-ease), opacity 0.24s var(--jo-ease);
+}
+
+.jo-qa__item.is-open .jo-qa__icon::after {
+  opacity: 0;
+  transform: rotate(0deg);
+}
+
+.jo-qa__q:hover .jo-qa__icon {
+  background: #dceffb;
+}
+
+.jo-qa__a {
+  padding: 0 calc(37 * var(--s)) calc(16 * var(--s));
+}
+
+.jo-qa__a[hidden] {
+  display: none;
+}
+
+.jo-qa__a p {
+  margin: 0;
+  font-size: calc(13 * var(--s));
+  line-height: 1.85;
+  color: #6e7c88;
+}
+
+/* ---------- 悬停 / 焦点 ---------- */
+.jo-cta:focus-visible,
+.jo-submit:focus-visible,
+.jo-qa__q:focus-visible {
+  outline: 3px solid #1f2937;
+  outline-offset: 3px;
+}
+
+/* 区块入场：参数取自 :root（site.css 的 .reveal 只给默认值 0.75s / 18px） */
+.jo .reveal {
+  transition-duration: var(--jo-reveal-dur);
+}
+
+.jo .reveal:not(.is-in) {
+  transform: translateY(var(--jo-reveal-shift));
+}
+
+/* ---------- 静态预览（截图 / 打印）：关掉一切动画 ---------- */
+html.jo-static .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+html.jo-static .jo-qa__icon::after {
+  transition: none !important;
+}
+
+/* ---------- 响应式：版面按比例整体缩放，只收紧交互 ---------- */
+@media (max-width: 900px) {
+  .jo-cta:hover,
+  .jo-submit:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jo-cta,
+  .jo-submit,
+  .jo-qa__icon,
+  .jo-qa__icon::after {
+    transition: none;
+  }
+}

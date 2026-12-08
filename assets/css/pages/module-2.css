@@ -1,0 +1,372 @@
+@charset "UTF-8";
+
+/* =========================================================================
+   学员成长档案（module-2）· 按 飞盘少年_成长档案.psd 还原
+   -------------------------------------------------------------------------
+   设计稿 1920×4160，是 1440 版式的 1.3333 倍：全部坐标 / 字号按 0.75 折算，
+   --x / --y / --fs / --ls 都是折算后的 1440 值（保留 2 位小数）。
+   缩放统一由 --s = min(100vw, 1440px) / 1440 完成，CSS 里不再乘第二次。
+
+   文字定位沿用全站做法：--x/--y 是 PSD 墨迹框，top 扣掉逐条实测的 --lift
+   （行盒顶 → 墨迹顶），left 扣掉 bearing。行高逐条取 PSD Leading/FontSize。
+   六段连续：497 + 345 + 586 + 494 + 585 + 405 = 2912（页面 90..3002）。
+   交给 CSS 画：两枚丝带按钮、表格壳（表头 / 斑马纹）、等级标签、五格评分标记。
+   ========================================================================= */
+:root {
+  --gr-reveal-dur: 0.75s;
+  --gr-reveal-shift: 18px;
+  --gr-reveal-stagger: 0.09s;
+  --gr-hover-dur: 0.26s;
+  --gr-ease: cubic-bezier(0.22, 0.68, 0.24, 1);
+
+  --gr-green: #2e7d32;       /* 主绿 */
+  --gr-green-deep: #1b5e20;  /* 等级文字 / 深绿 */
+  --gr-cta: #2f7d32;         /* CTA 深绿 */
+  --gr-orange: #ff9800;      /* 橙 */
+  --gr-band: #f7f9fa;        /* 浅灰带 */
+  --gr-ink: #2b2b2b;
+  --gr-sub: #787c82;
+  --gr-body: #5a5e64;
+  --gr-row: #3c4046;
+  --gr-star: #fca629;
+  --gr-star-off: #e7ecef;
+  --gr-line: #e7ecef;
+}
+
+/* ---------- 页面主体 ---------- */
+.gr {
+  --s: calc(min(100vw, 1440px) / 1440);
+  width: min(100vw, 1440px);
+  margin-inline: auto;
+  background: #fff;
+  overflow: hidden;              /* 老浏览器兜底 */
+  overflow: clip;                /* 只裁切、不生成滚动容器（否则锚点会滚动整页） */
+}
+
+.gr-sec {
+  position: relative;
+  scroll-margin-top: 90px;
+}
+
+/* 05+06 的动画外壳：Vue 会重建 #grApp 内的行 / FAQ，.reveal 不能挂在它们身上 */
+.gr-block {
+  position: relative;
+}
+
+.gr-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 真实 DOM 文字 ---------- */
+.gr-t {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc((var(--y) - var(--lift)) * var(--s));
+  margin: 0;
+  font-size: calc(var(--fs) * var(--s));
+  line-height: var(--lh, 1.5);
+  letter-spacing: calc(var(--ls, 0) * var(--s));
+  font-weight: var(--fw, 400);
+  color: var(--c, var(--gr-ink));
+  white-space: pre;
+}
+
+/* ---------- 丝带按钮（Banner 绿 / CTA 橙）：形状与两侧圆点 ---------- */
+.gr-btn {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+  display: block;
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter var(--gr-hover-dur) var(--gr-ease);
+}
+
+.gr-btn:hover {
+  filter: brightness(1.06);
+}
+
+.gr-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.gr-ribbon__body,
+.gr-tag__body,
+.gr-ribbon__dot,
+.gr-tag__dot {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  background: var(--bg);
+}
+
+.gr-ribbon__body,
+.gr-tag__body {
+  left: calc(var(--bxl) * var(--s));
+  top: 0;
+  width: calc(var(--bw) * var(--s));
+  height: 100%;
+  clip-path: polygon(calc(var(--ch) * var(--s)) 0,
+    calc(100% - var(--ch) * var(--s)) 0,
+    100% 50%,
+    calc(100% - var(--ch) * var(--s)) 100%,
+    calc(var(--ch) * var(--s)) 100%,
+    0 50%);
+}
+
+.gr-ribbon__dot,
+.gr-tag__dot {
+  top: 50%;
+  width: calc(var(--dot) * var(--s));
+  height: calc(var(--dot) * var(--s));
+  margin-top: calc(var(--dot) * -0.5 * var(--s));
+  border-radius: 50%;
+}
+
+.gr-ribbon__dot--l,
+.gr-tag__dot--l { left: 0; }
+
+.gr-ribbon__dot--r,
+.gr-tag__dot--r { right: 0; }
+
+.gr-btn--hero {
+  --bg: var(--gr-green);
+  --bxl: 10.5;    /* 14 × 0.75 */
+  --bw: 128.25;   /* 171 × 0.75 */
+  --ch: 15.75;    /* 21 × 0.75 */
+  --dot: 6;       /* 8 × 0.75 */
+}
+
+.gr-btn--cta {
+  --bg: var(--gr-orange);
+  --bxl: 9;       /* 12 × 0.75 */
+  --bw: 390;      /* 520 × 0.75 */
+  --ch: 17.25;    /* 23 × 0.75 */
+  --dot: 6.75;    /* 9 × 0.75 */
+}
+
+.gr-btn__t {
+  z-index: 1;
+}
+
+/* ---------- 03 / 04 / 07 的小结构 ---------- */
+.gr-eyebrow {
+  text-transform: uppercase;
+}
+
+.gr-feat-name,
+.gr-cardtitle {
+  font-weight: 700;
+}
+
+.gr-cardno {
+  color: var(--gr-orange);
+}
+
+/* ---------- 05 表格：表头 / 斑马纹全部 CSS，底图里已藏掉 ---------- */
+.gr-table {
+  position: absolute;
+  left: calc(99 * var(--s));
+  top: calc(111.5 * var(--s));
+  width: calc(1242 * var(--s));
+}
+
+.gr-thead {
+  position: relative;
+  height: calc(48 * var(--s));
+  background: var(--gr-green);
+  border-radius: calc(5.25 * var(--s));
+}
+
+.gr-tr {
+  position: relative;
+  height: calc(57 * var(--s));
+}
+
+.gr-tbody .gr-tr:nth-child(even) {
+  background: var(--gr-band);
+}
+
+/* 表头 4 个可排序标签：外观与普通文字一致，只有键盘焦点才出现描边 */
+.gr-sort {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.gr-sort:hover {
+  text-decoration: underline;
+  text-underline-offset: calc(4 * var(--s));
+}
+
+.gr-sort.is-on {
+  color: #e8f3e9;
+}
+
+.gr-sort.is-on::after {
+  content: "↓";
+  margin-left: calc(3 * var(--s));
+  font-size: 0.8em;
+}
+
+.gr-sort:focus-within {
+  outline: 2px solid #fff;
+  outline-offset: calc(3 * var(--s));
+  border-radius: calc(3 * var(--s));
+}
+
+.gr-sort__in {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 等级标签：小丝带（浅绿底 + 两侧圆点） */
+.gr-tag {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+  --bg: #e8f3e9;
+  --bxl: 6;       /* 8 × 0.75 */
+  --bw: 60;       /* 80 × 0.75 */
+  --ch: 6.75;     /* 9 × 0.75 */
+  --dot: 5.25;    /* 7 × 0.75 */
+}
+
+/* 五格评分：实心 = 分数，灰 = 未达 */
+.gr-bar {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  display: flex;
+  gap: calc(6.5 * var(--s));
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+}
+
+.gr-star {
+  display: block;
+  width: calc(6.75 * var(--s));
+  height: 100%;
+  background: var(--gr-star-off);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%,
+    38% 62%, 0 50%, 38% 38%);
+}
+
+.gr-star.is-on {
+  background: var(--gr-star);
+}
+
+.gr-note {
+  color: var(--gr-sub);
+}
+
+.gr-sorthint {
+  position: absolute;
+  right: calc(99 * var(--s));
+  top: calc(389.25 * var(--s));
+  margin: 0;
+  font-size: calc(12 * var(--s));
+  line-height: 1.5;
+  color: var(--gr-green);
+  white-space: pre;
+}
+
+/* ---------- 06 FAQ：整卡是点击区，答案可折叠 ---------- */
+.gr-faq {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+}
+
+.gr-faq__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: calc(12 * var(--s));
+  background: transparent;
+  cursor: pointer;
+}
+
+.gr-faq__hit:focus-visible {
+  outline: 3px solid var(--gr-green);
+  outline-offset: calc(2 * var(--s));
+}
+
+.gr-faq__hit:hover ~ .gr-faq__qtext {
+  color: var(--gr-green-deep);
+}
+
+.gr-faq__q,
+.gr-faq__qtext,
+.gr-faq__a {
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---------- 07 CTA 文字 ---------- */
+.gr-cta .gr-t {
+  z-index: 1;
+}
+
+/* ---------- 入场动画（参数取自 :root） ---------- */
+.gr .reveal {
+  transition-duration: var(--gr-reveal-dur);
+}
+
+.gr .reveal:not(.is-in) {
+  transform: translateY(var(--gr-reveal-shift));
+}
+
+/* ---------- 静态预览（截图 / 打印）：关掉一切动画 ---------- */
+html.gr-static .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* ---------- 响应式：版式按比例缩放，只收紧交互 ---------- */
+@media (max-width: 900px) {
+  .gr-btn:hover {
+    filter: none;
+  }
+
+  .gr-faq__hit:hover ~ .gr-faq__qtext {
+    color: var(--gr-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gr .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .gr-btn {
+    transition: none;
+  }
+}

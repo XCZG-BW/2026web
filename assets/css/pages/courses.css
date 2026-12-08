@@ -1,0 +1,293 @@
+@charset "UTF-8";
+
+/* =========================================================================
+   课程与训练页（按 飞盘少年_课程与训练.psd 还原 · 1440×3000 设计稿）
+   -------------------------------------------------------------------------
+   坐标体系：--x / --y / --fs / --lift 都是 PSD 里的像素值（纯数字），
+   由 --s 统一换算成当前宽度下的长度：
+        --s = min(100vw, 1440px) / 1440   →  1440 宽时 --s 正好是 1px
+   文字定位：--x / --y 是 PSD 文字层的「墨迹框」左边与顶边；CSS 的 top 是
+   行盒顶边，两者差 --lift（逐条实测，见 _psd-work 标定脚本）。
+   --lh / --ls 逐条从 PSD 读出（本稿 Leading/字号 1.44–1.67 都有，不要用
+   全局值）。说明文字的硬换行照 PSD 用 <br /> 断开，不让浏览器自动折行。
+
+   六段连续、无白缝：Banner 540 / 班级体系 510 / 课时收费 480 / 核心训练 510
+   / 考核方式 410 / 安全保障 300，每段一张整段底图（含底色、卡片、投影、
+   色条、插图），文字是真 DOM。
+   交给 CSS 画：Banner 橙色按钮、03 与 06 的序号圈（PSD 里它们压在序号文字
+   之上，必须按同样层次重画）、04 的行分割线与表格壳。
+   动效参数集中在下面 :root 里。
+   ========================================================================= */
+:root {
+  --co-reveal-dur: 0.75s;                     /* 区块入场时长（与 .reveal 一致） */
+  --co-reveal-shift: 18px;                    /* 入场位移 */
+  --co-reveal-stagger: 0.09s;                 /* 逐个区块的延迟步长（courses.js 读取） */
+  --co-hover-dur: 0.26s;                      /* 悬停 / 选中态时长 */
+  --co-ease: cubic-bezier(0.22, 0.68, 0.24, 1);
+
+  --co-orange: #f57c1f;                       /* 主橙：按钮 / 选中态 / 价格 */
+  --co-blue: #2360a8;                         /* 进阶班 */
+  --co-green: #5dbb63;                        /* 校队竞赛班 */
+  --co-ink: #2b2b2b;                          /* 标题 */
+  --co-sub: #787b81;                          /* 副标 / 说明 */
+  --co-band: #f7f9fb;                         /* 04 / 06 段底板带 */
+  --co-line: #e6ebf2;                         /* 表格行分割线 */
+}
+
+/* ---------- 页面主体 ---------- */
+.co {
+  --s: calc(min(100vw, 1440px) / 1440);
+  width: min(100vw, 1440px);
+  margin-inline: auto;
+  background: #fff;
+  overflow: hidden;              /* 老浏览器兜底：右侧出血裁掉 */
+  overflow: clip;                /* 只裁切、不生成滚动容器（否则锚点会滚动整页容器） */
+}
+
+.co-sec {
+  position: relative;
+  scroll-margin-top: 90px;       /* 吸顶导航高度，锚点跳转不被挡住 */
+}
+
+/* 03+04 的动画外壳：Vue 会重建 #coApp 的子节点，.reveal 不能挂在它们上面
+   （is-in 会丢，区块变空白），所以挂在这一层 */
+.co-block {
+  position: relative;
+}
+
+.co-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 设计稿里的文字（真实 DOM，按 PSD 墨迹框绝对定位） ---------- */
+.co-t {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc((var(--y) - var(--lift)) * var(--s));
+  margin: 0;
+  font-size: calc(var(--fs) * var(--s));
+  line-height: var(--lh, 1.56);   /* = PSD Leading / FontSize，逐条标定 */
+  letter-spacing: calc(var(--ls, 0) * var(--s));
+  font-weight: var(--fw, 400);
+  color: var(--c, #2b2b2b);
+  white-space: pre;              /* 保留双空格；多行用 <br /> 断 */
+}
+
+/* Banner 主标题：PSD 是两层同字号文字，颜色不同（课程 #2b2b2b / 与训练 #f57c1f），
+   按「并排两个元素」还原 —— h1 只做定位外壳，两段各自按墨迹框定位 */
+.co-h1 {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+/* ---------- Banner 按钮：170×50 橙底（PSD 02f_按钮底），文字按墨迹定位 ---------- */
+.co-btn {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+  background: var(--co-orange);
+  transition: background var(--co-hover-dur) var(--co-ease),
+    box-shadow var(--co-hover-dur) var(--co-ease);
+}
+
+.co-btn__t {
+  color: #fff;
+}
+
+.co-btn:hover {
+  background: #ec6f0e;
+  box-shadow: 0 calc(10 * var(--s)) calc(22 * var(--s)) calc(-10 * var(--s)) rgba(245, 124, 31, 0.6);
+}
+
+.co-btn:focus-visible {
+  outline: 3px solid var(--co-ink);
+  outline-offset: 3px;
+}
+
+/* ---------- 03 班级卡：整卡 = <label>，radio 原生可聚焦 ---------- */
+.co-card {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+  border-radius: calc(12 * var(--s));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow var(--co-hover-dur) var(--co-ease);
+}
+
+/* 选中态：2px 内描边 + 班名变橙，几何不动 */
+.co-card.is-on {
+  box-shadow: inset 0 0 0 calc(2 * var(--s)) var(--co-orange);
+}
+
+.co-card.is-on .co-name {
+  color: var(--co-orange);
+}
+
+.co-card__in {
+  /* 放进视口固定定位：radio 被聚焦时浏览器会把它滚动到视口中间，
+     表现为「点一下卡片整页跳一下」。固定元素永远在视口里，聚焦就不滚了。
+     键盘 Tab 进来需要滚动时，由 courses.js 的 onCardFocus 手动处理。 */
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 键盘焦点：整卡描边（:focus-visible 才出现） */
+.co-focus {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 calc(2 * var(--s)) var(--co-orange);
+}
+
+.co-card__in:focus-visible ~ .co-focus {
+  opacity: 1;
+}
+
+/* ---------- 序号圈：PSD 里压在序号文字上，画在文字之后（合成图里数字不可见） ---------- */
+.co-ring {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+  border-radius: 50%;
+  background: var(--fill, #fff);
+}
+
+/* ---------- 07 标语框：PSD 里压在标语文字上（合成图中标语不可见），同层次画在文字之后 ---------- */
+.co-box {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+  border-radius: calc(var(--r, 0) * var(--s));
+  background: var(--fill, #fff);
+}
+
+/* ---------- 03 的 computed 文案（选中态才出现，v-if） ---------- */
+.co-pick {
+  position: absolute;
+  right: calc(100 * var(--s));
+  top: calc((712 - 630) * var(--s));
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--s));
+  margin: 0;
+  font-size: calc(12 * var(--s));
+  line-height: 1.5;
+  color: var(--co-orange);
+  white-space: pre;
+}
+
+.co-pick__all {
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--co-sub);
+  text-decoration: underline;
+  text-underline-offset: calc(3 * var(--s));
+  transition: color var(--co-hover-dur) var(--co-ease);
+}
+
+.co-pick__all:hover {
+  color: var(--co-orange);
+}
+
+/* ---------- 04 表格：外框 / 表头 / 斑马纹 / 行线全部 CSS 重建 ---------- */
+/* 底板带：段高由底图固定（480），CSS 再铺一层同色兜底；底图同时携带
+   1140..1148 的 03 卡片投影尾巴（切掉会断影），所以带子不单独切 */
+.co-price {
+  background: var(--co-band);
+}
+
+.co-table {
+  position: absolute;
+  left: calc(100 * var(--s));
+  top: calc(156 * var(--s));       /* 1296 − 1140 */
+  width: calc(1240 * var(--s));
+}
+
+.co-thead {
+  position: relative;
+  height: calc(52 * var(--s));     /* 1296..1348 */
+}
+
+.co-tr {
+  position: relative;
+  height: calc(68 * var(--s));     /* 每行 68，行线画在行顶 */
+}
+
+.co-tr::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(1 * var(--s));
+  background: var(--co-line);
+}
+
+/* ---------- 04 的「当前只显示 X 班」（选中态才出现，v-if） ---------- */
+.co-only {
+  position: absolute;
+  right: calc(100 * var(--s));
+  top: calc((1558 - 1140) * var(--s));
+  margin: 0;
+  font-size: calc(12 * var(--s));
+  line-height: 1.5;
+  color: var(--co-orange);
+  white-space: pre;
+}
+
+/* ---------- 区块入场：参数取自 :root（site.css 的 .reveal 只给默认 0.75s / 18px） ---------- */
+.co .reveal {
+  transition-duration: var(--co-reveal-dur);
+}
+
+.co .reveal:not(.is-in) {
+  transform: translateY(var(--co-reveal-shift));
+}
+
+/* ---------- 静态预览（截图 / 打印）：关掉一切动画 ---------- */
+html.co-static .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* ---------- 响应式：版面按比例整体缩放，只收紧交互 ---------- */
+@media (max-width: 900px) {
+  .co-btn:hover {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .co-btn,
+  .co-card,
+  .co-pick__all {
+    transition: none;
+  }
+}

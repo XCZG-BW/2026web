@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="飞盘少年课程与训练：分级课程、训练安排与报名。" />
+<title>课程与训练 · 飞盘少年 | 青少年户外飞盘俱乐部</title>
+<link rel="stylesheet" href="assets/css/site.css" />
+<link rel="stylesheet" href="assets/css/pages.css" />
+<link rel="stylesheet" href="assets/css/pages/courses.css" />
+</head>
+<body data-page="courses">
+
+<header class="header" id="header">
+  <div class="header__inner">
+    <a class="brand" href="index.html" aria-label="飞盘少年 · 青少年户外飞盘俱乐部">
+      <img src="assets/psd/logo.png" width="300" height="54" alt="飞盘少年 · 青少年户外飞盘俱乐部" />
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a class="nav__link" href="index.html" data-nav="home">首页</a>
+      <a class="nav__link" href="about.html" data-nav="about">俱乐部介绍</a>
+      <a class="nav__link" href="courses.html" data-nav="courses">课程与训练</a>
+      <a class="nav__link" href="events.html" data-nav="events">赛事活动</a>
+      <a class="nav__link" href="gear.html" data-nav="gear">装备与场地</a>
+
+      <div class="nav__item" id="moduleItem">
+        <button class="nav__link nav__toggle" id="moduleToggle" type="button"
+                aria-haspopup="true" aria-expanded="false" aria-controls="moduleMenu" data-nav="modules">
+          特色模块
+          <svg class="nav__caret" viewBox="0 0 10 6" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <ul class="submenu" id="moduleMenu" role="menu" aria-label="特色模块">
+          <li role="none">
+            <a class="submenu__item" href="module-1.html" role="menuitemradio" aria-checked="false" data-nav="module-1">
+              特色模块1
+              <svg class="submenu__check" viewBox="0 0 12 10" aria-hidden="true">
+                <path d="M1 5.2 4.2 8.4 11 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+          <li role="none">
+            <a class="submenu__item" href="module-2.html" role="menuitemradio" aria-checked="false" data-nav="module-2">
+              特色模块2
+              <svg class="submenu__check" viewBox="0 0 12 10" aria-hidden="true">
+                <path d="M1 5.2 4.2 8.4 11 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <a class="nav__link" href="join.html" data-nav="join">加入我们</a>
+    </nav>
+
+    <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main class="co" id="top">
+
+  <!-- ---------- 课程 Banner · y=90..630 ---------- -->
+  <section class="co-sec co-hero reveal" aria-labelledby="co-banner-title">
+    <img class="co-plate" src="assets/psd/courses/01-courses-banner.png" width="1440" height="540" alt="" />
+    <p class="co-t co-eyebrow" style="--x:120;--y:107;--fs:12;--lift:5;--fw:700;--lh:1.58333;--ls:0;--c:#f57c1f">FLYING DISC · TRAINING</p>
+    <h1 class="co-h1" id="co-banner-title" style="--x:120;--y:134;"><span class="co-t" style="--x:-1;--y:0;--fs:56;--lift:12;--fw:700;--lh:1.32143;--ls:0;--c:#2b2b2b">课程</span><span class="co-t" style="--x:110;--y:0;--fs:56;--lift:12;--fw:700;--lh:1.32143;--ls:0;--c:#f57c1f">与训练</span></h1>
+    <p class="co-t" style="--x:120;--y:213;--fs:18;--lift:3;--fw:400;--lh:1.44444;--ls:0;--c:#464c53">启蒙 · 进阶 · 校队｜分层课程体系与训练安排</p>
+    <a class="co-btn" href="#price" style="--x:120;--y:274;--w:170;--h:50;">
+      <span class="co-t co-btn__t" style="--x:26;--y:15;--fs:17;--lift:4;--fw:700;--lh:1.52941;--ls:0;--c:#ffffff">查看课表  →</span>
+    </a>
+  </section>
+
+  <!-- ---------- 02+03 · Vue 挂载区（只做「班级切换」） ---------- -->
+  <div class="co-block reveal">
+    <div id="coApp">
+
+    <!-- ---------- 班级体系 · y=630..1140 ---------- -->
+    <section class="co-sec" aria-labelledby="co-classes-title">
+      <img class="co-plate" src="assets/psd/courses/02-courses-classes.png" width="1440" height="510" alt="" />
+      <h2 class="co-t" id="co-classes-title" style="--x:100;--y:38;--fs:32;--lift:11;--fw:700;--lh:1.56250;--ls:0;--c:#2b2b2b">班级体系</h2>
+      <p class="co-t" style="--x:100;--y:87;--fs:16;--lift:5;--fw:400;--lh:1.56250;--ls:0;--c:#787b81">按学员水平分层教学，每班不超过 12 人</p>
+
+      <!-- 无 Vue / Vue 加载失败时的降级内容（Vue 挂载后由 v-if="false" 移除） -->
+      <label class="co-card" v-if="false" style="--x:101;--y:155;--w:391;--h:336">
+        <span class="co-t co-num" style="--x:37;--y:45;--fs:18;--lift:7;--fw:700;--lh:1.55556;--ls:0;--c:#f57c1f">01</span>
+        <span class="co-ring" style="--x:29;--y:35;--w:44;--h:44;--fill:#feede0" aria-hidden="true"></span>
+        <span class="co-t co-name" style="--x:87;--y:36;--fs:24;--lift:8;--fw:700;--lh:1.54167;--ls:0;--c:#2b2b2b">启蒙班</span>
+        <span class="co-t" style="--x:87;--y:72;--fs:13;--lift:4;--fw:400;--lh:1.53846;--ls:0;--c:#787b81">零基础 · 8–10 岁</span>
+        <span class="co-t co-label" style="--x:27;--y:123;--fs:12;--lift:4;--fw:400;--lh:1.58333;--ls:0;--c:#98a2b3">适配人群</span>
+        <span class="co-t co-val" style="--x:27;--y:141;--fs:13;--lift:3;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">第一次接触飞盘、<br />想先玩起来的孩子</span>
+        <span class="co-t co-label" style="--x:27;--y:190;--fs:12;--lift:3;--fw:400;--lh:1.58333;--ls:0;--c:#98a2b3">训练定位</span>
+        <span class="co-t co-val" style="--x:27;--y:210;--fs:13;--lift:4;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">游戏化教学，<br />先建立兴趣与基本动作</span>
+        <span class="co-t co-label" style="--x:27;--y:259;--fs:12;--lift:4;--fw:400;--lh:1.58333;--ls:0;--c:#98a2b3">课程目标</span>
+        <span class="co-t co-val" style="--x:27;--y:277;--fs:13;--lift:3;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">掌握正反手传接，<br />能完成简单 3 人配合</span>
+        <span class="co-focus" aria-hidden="true"></span>
+      </label>
+      <label class="co-card" v-if="false" style="--x:524;--y:155;--w:391;--h:336">
+        <span class="co-t co-num" style="--x:37;--y:45;--fs:18;--lift:7;--fw:700;--lh:1.55556;--ls:0;--c:#2360a8">02</span>
+        <span class="co-ring" style="--x:29;--y:35;--w:44;--h:44;--fill:#e8f1fa" aria-hidden="true"></span>
+        <span class="co-t co-name" style="--x:87;--y:36;--fs:24;--lift:8;--fw:700;--lh:1.54167;--ls:0;--c:#2b2b2b">进阶班</span>
+        <span class="co-t" style="--x:87;--y:71;--fs:13;--lift:3;--fw:400;--lh:1.53846;--ls:0;--c:#787b81">有基础 · 10–13 岁</span>
+        <span class="co-t co-label" style="--x:27;--y:123;--fs:12;--lift:4;--fw:400;--lh:1.58333;--ls:0;--c:#98a2b3">适配人群</span>
+        <span class="co-t co-val" style="--x:27;--y:142;--fs:13;--lift:4;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">已能稳定传接、<br />希望提升场上阅读能力</span>
+        <span class="co-t co-label" style="--x:27;--y:190;--fs:12;--lift:3;--fw:400;--lh:1.58333;--ls:0;--c:#98a2b3">训练定位</span>
+        <span class="co-t co-val" style="--x:27;--y:209;--fs:13;--lift:3;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">技术细化 + 跑位意识，<br />逐步加入对抗</span>
+        <span class="co-t co-label" style="--x:27;--y:259;--fs:12;--lift:4;--fw:400;--lh:1.58333;--ls:0;--c:#98a2b3">课程目标</span>
+        <span class="co-t co-val" style="--x:27;--y:277;--fs:13;--lift:3;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">掌握 5 种以上传盘与<br />防守脚步，能执行战术</span>
+        <span class="co-focus" aria-hidden="true"></span>
+      </label>
+      <label class="co-card" v-if="false" style="--x:947;--y:155;--w:391;--h:336">
+        <span class="co-t co-num" style="--x:37;--y:45;--fs:18;--lift:7;--fw:700;--lh:1.55556;--ls:0;--c:#5dbb63">03</span>
+        <span class="co-ring" style="--x:29;--y:35;--w:44;--h:44;--fill:#eef6dc" aria-hidden="true"></span>
+        <span class="co-t co-name" style="--x:87;--y:36;--fs:24;--lift:8;--fw:700;--lh:1.54167;--ls:0;--c:#2b2b2b">校队竞赛班</span>
+        <span class="co-t" style="--x:87;--y:71;--fs:13;--lift:3;--fw:400;--lh:1.53846;--ls:0;--c:#787b81">选拔制 · 12–16 岁</span>
+        <span class="co-t co-label" style="--x:27;--y:123;--fs:12;--lift:4;--fw:400;--lh:1.58333;--ls:0;--c:#98a2b3">适配人群</span>
+        <span class="co-t co-val" style="--x:27;--y:142;--fs:13;--lift:4;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">目标参加市级 /<br />校园联赛的学员</span>
+        <span class="co-t co-label" style="--x:27;--y:190;--fs:12;--lift:3;--fw:400;--lh:1.58333;--ls:0;--c:#98a2b3">训练定位</span>
+        <span class="co-t co-val" style="--x:27;--y:210;--fs:13;--lift:4;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">高强度对抗与战术体系，<br />赛前集训</span>
+        <span class="co-t co-label" style="--x:27;--y:259;--fs:12;--lift:4;--fw:400;--lh:1.58333;--ls:0;--c:#98a2b3">课程目标</span>
+        <span class="co-t co-val" style="--x:27;--y:277;--fs:13;--lift:3;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">完成整套攻防战术，<br />具备独立比赛能力</span>
+        <span class="co-focus" aria-hidden="true"></span>
+      </label>
+
+      <!-- 三张班级卡：v-for 走 data.classes；整卡是 <label> 包原生 radio -->
+      <template v-for="c in classes" :key="c.key">
+        <!-- 点卡片只切换选中，不滚动页面：卡里的 radio 是「视口固定定位」的 1×1 元素，
+             聚焦它不会让浏览器滚动文档；键盘 Tab 进来才由 onCardFocus 把卡片滚进视野 -->
+        <label class="co-card" :class="{ 'is-on': activeClass === c.key }" :style="c.card">
+          <input class="co-card__in" type="radio" name="coClass" :value="c.key" v-model="activeClass" @click="onCard(c.key, $event)" @focus="onCardFocus" />
+          <span class="co-t co-num" :style="c.numS" v-text="c.no"></span>
+          <span class="co-ring" :style="c.ring" aria-hidden="true"></span>
+          <span class="co-t co-name" :style="c.nameS" v-text="c.name"></span>
+          <span class="co-t" :style="c.subS" v-text="c.sub"></span>
+          <template v-for="(f, i) in c.fields" :key="i">
+            <span class="co-t co-label" :style="f.labS" v-text="f.label"></span>
+            <span class="co-t co-val" :style="f.valS" v-text="f.value"></span>
+          </template>
+          <span class="co-focus" aria-hidden="true"></span>
+        </label>
+      </template>
+
+      <!-- 选中态才出现（v-if）：computed 文案 + 取消选择（放在卡片之后，Tab 顺序才顺） -->
+      <template v-if="activeClass">
+        <p class="co-pick" aria-live="polite"><span v-text="pickText"></span>
+          <button class="co-pick__all" type="button" aria-label="显示全部班级" @click="clear">全部</button>
+        </p>
+      </template>
+    </section>
+
+    <!-- ---------- 课时安排与收费 · y=1140..1620 ---------- -->
+    <section class="co-sec co-price" id="price" aria-labelledby="co-price-title">
+      <img class="co-plate" src="assets/psd/courses/03-courses-price.png" width="1440" height="480" alt="" />
+      <h2 class="co-t" id="co-price-title" style="--x:100;--y:38;--fs:32;--lift:11;--fw:700;--lh:1.56250;--ls:0;--c:#2b2b2b">课时安排与收费</h2>
+      <p class="co-t" style="--x:100;--y:87;--fs:16;--lift:5;--fw:400;--lh:1.56250;--ls:0;--c:#787b81">按期开班，插班需先做水平评估；费用含场地与器材</p>
+
+      <!-- 表格壳由 CSS 重建（删行不留断线）；表头 / 行 / 单元格都是绝对定位文字 -->
+      <div class="co-table" role="table" aria-label="课时安排与收费对照表">
+        <div class="co-thead" role="row">
+          <span class="co-t" role="columnheader" style="--x:24;--y:14;--fs:14;--lift:5;--fw:700;--lh:1.57143;--ls:0;--c:#ffffff">班型</span>
+          <span class="co-t" role="columnheader" style="--x:244;--y:15;--fs:14;--lift:5;--fw:700;--lh:1.57143;--ls:0;--c:#ffffff">课时时长</span>
+          <span class="co-t" role="columnheader" style="--x:434;--y:15;--fs:14;--lift:5;--fw:700;--lh:1.57143;--ls:0;--c:#ffffff">上课频次</span>
+          <span class="co-t" role="columnheader" style="--x:624;--y:14;--fs:14;--lift:5;--fw:700;--lh:1.57143;--ls:0;--c:#ffffff">课程周期</span>
+          <span class="co-t" role="columnheader" style="--x:824;--y:14;--fs:14;--lift:5;--fw:700;--lh:1.57143;--ls:0;--c:#ffffff">收费标准</span>
+          <span class="co-t" role="columnheader" style="--x:1064;--y:14;--fs:14;--lift:5;--fw:700;--lh:1.57143;--ls:0;--c:#ffffff">备注</span>
+        </div>
+
+        <!-- 无 Vue 时的降级行（Vue 挂载后由 v-if="false" 移除） -->
+        <div class="co-tr" role="row" v-if="false">
+          <span class="co-t" role="cell" style="--x:24;--y:21;--fs:15;--lift:4;--fw:700;--lh:1.53333;--ls:0;--c:#2b2b2b">启蒙班</span>
+          <span class="co-t" role="cell" style="--x:244;--y:22;--fs:14;--lift:5;--fw:400;--lh:1.57143;--ls:0;--c:#3b3f46">60 分钟</span>
+          <span class="co-t" role="cell" style="--x:434;--y:21;--fs:14;--lift:4;--fw:400;--lh:1.57143;--ls:0;--c:#3b3f46">每周 2 次</span>
+          <span class="co-t" role="cell" style="--x:624;--y:21;--fs:14;--lift:4;--fw:400;--lh:1.57143;--ls:0;--c:#3b3f46">12 课时 / 期</span>
+          <span class="co-t" role="cell" style="--x:824;--y:22;--fs:14;--lift:5;--fw:700;--lh:1.57143;--ls:0;--c:#f57c1f">￥1,680 / 期</span>
+          <span class="co-t" role="cell" style="--x:1064;--y:21;--fs:14;--lift:4;--fw:400;--lh:1.57143;--ls:0;--c:#3b3f46">含体验装备</span>
+        </div>
+        <div class="co-tr" role="row" v-if="false">
+          <span class="co-t" role="cell" style="--x:24;--y:22;--fs:15;--lift:5;--fw:700;--lh:1.53333;--ls:0;--c:#2b2b2b">进阶班</span>
+          <span class="co-t" role="cell" style="--x:244;--y:22;--fs:14;--lift:5;--fw:400;--lh:1.57143;--ls:0;--c:#3b3f46">90 分钟</span>
+          <span class="co-t" role="cell" style="--x:434;--y:21;--fs:14;--lift:4;--fw:400;--lh:1.57143;--ls:0;--c:#3b3f46">每周 2 次</span>
+          <span class="co-t" role="cell" style="--x:624;--y:21;--fs:14;--lift:4;--fw:400;--lh:1.57143;--ls:0;--c:#3b3f46">16 课时 / 期</span>
+          <span class="co-t" role="cell" style="--x:824;--y:22;--fs:14;--lift:5;--fw:700;--lh:1.57143;--ls:0;--c:#f57c1f">￥2,480 / 期</span>
+          <span class="co-t" role="cell" style="--x:1064;--y:21;--fs:14;--lift:4;--fw:400;--lh:1.57143;--ls:0;--c:#3b3f46">含赛事报名 1 次</span>
+        </div>
+        <div class="co-tr" role="row" v-if="false">
+          <span class="co-t" role="cell" style="--x:24;--y:21;--fs:15;--lift:4;--fw:700;--lh:1.53333;--ls:0;--c:#2b2b2b">校队竞赛班</span>
+          <span class="co-t" role="cell" style="--x:244;--y:22;--fs:14;--lift:5;--fw:400;--lh:1.57143;--ls:0;--c:#3b3f46">120 分钟</span>
+          <span class="co-t" role="cell" style="--x:434;--y:21;--fs:14;--lift:4;--fw:400;--lh:1.57143;--ls:0;--c:#3b3f46">每周 3 次</span>
+          <span class="co-t" role="cell" style="--x:624;--y:21;--fs:14;--lift:4;--fw:400;--lh:1.57143;--ls:0;--c:#3b3f46">24 课时 / 期</span>
+          <span class="co-t" role="cell" style="--x:824;--y:22;--fs:14;--lift:5;--fw:700;--lh:1.57143;--ls:0;--c:#f57c1f">￥3,980 / 期</span>
+          <span class="co-t" role="cell" style="--x:1064;--y:21;--fs:14;--lift:4;--fw:400;--lh:1.57143;--ls:0;--c:#3b3f46">含队服与集训</span>
+        </div>
+
+        <!-- v-for 走 computed 过滤后的数组：选中某班后只留那一行 -->
+        <template v-for="r in visibleRows" :key="r.key">
+          <div class="co-tr" role="row">
+            <template v-for="(c, i) in r.cells" :key="i">
+              <span class="co-t" role="cell" :style="c.s" v-text="c.t"></span>
+            </template>
+          </div>
+        </template>
+      </div>
+
+      <!-- 选中态才出现（v-if）：当前只显示哪一班 -->
+      <template v-if="activeClass">
+        <p class="co-only" v-text="onlyText"></p>
+      </template>
+      <p class="co-t" style="--x:100;--y:427;--fs:12;--lift:3;--fw:400;--lh:1.58333;--ls:0;--c:#787b81">以上为一期费用，老学员续费 9 折；请假可申请补课，不折现。</p>
+    </section>
+    </div>
+  </div>
+
+  <!-- ---------- 核心训练内容 · y=1620..2130 ---------- -->
+  <section class="co-sec reveal" aria-labelledby="co-training-title">
+    <img class="co-plate" src="assets/psd/courses/04-courses-training.png" width="1440" height="510" alt="" />
+    <h2 class="co-t" id="co-training-title" style="--x:100;--y:41;--fs:32;--lift:11;--fw:700;--lh:1.56250;--ls:0;--c:#2b2b2b">核心训练内容</h2>
+    <p class="co-t" style="--x:100;--y:91;--fs:16;--lift:5;--fw:400;--lh:1.56250;--ls:0;--c:#787b81">技术 · 战术 · 体能 · 对抗，四条主线同步推进</p>
+    <h3 class="co-t co-cardtitle" style="--x:124;--y:175;--fs:20;--lift:6;--fw:700;--lh:1.55000;--ls:0;--c:#2b2b2b">基础技术训练</h3>
+    <p class="co-t" style="--x:124;--y:205;--fs:12;--lift:3;--fw:400;--lh:1.58333;--ls:0;--c:#787b81">正手 / 反手传盘、接盘稳定性与出手选择</p>
+    <p class="co-t" style="--x:138;--y:229;--fs:13;--lift:4;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">正反手定点传盘 200 次</p>
+    <p class="co-t" style="--x:138;--y:251;--fs:13;--lift:4;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">移动接盘与低位接盘</p>
+    <p class="co-t" style="--x:138;--y:272;--fs:13;--lift:3;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">出手假动作与节奏变化</p>
+    <h3 class="co-t co-cardtitle" style="--x:764;--y:175;--fs:20;--lift:6;--fw:700;--lh:1.55000;--ls:0;--c:#2b2b2b">跑位战术训练</h3>
+    <p class="co-t" style="--x:764;--y:205;--fs:12;--lift:3;--fw:400;--lh:1.58333;--ls:0;--c:#787b81">空间阅读、拉开与切入、竖排进攻起手</p>
+    <p class="co-t" style="--x:778;--y:229;--fs:13;--lift:4;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">竖排进攻的三种起手</p>
+    <p class="co-t" style="--x:778;--y:251;--fs:13;--lift:4;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">无盘跑动与二次切入</p>
+    <p class="co-t" style="--x:778;--y:272;--fs:13;--lift:3;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">攻防转换的第一时间判断</p>
+    <h3 class="co-t co-cardtitle" style="--x:124;--y:345;--fs:20;--lift:6;--fw:700;--lh:1.55000;--ls:0;--c:#2b2b2b">体能训练</h3>
+    <p class="co-t" style="--x:124;--y:375;--fs:12;--lift:3;--fw:400;--lh:1.58333;--ls:0;--c:#787b81">速度、敏捷、核心力量与落地保护</p>
+    <p class="co-t" style="--x:138;--y:399;--fs:13;--lift:4;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">折返跑与变向敏捷梯</p>
+    <p class="co-t" style="--x:138;--y:421;--fs:13;--lift:4;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">核心稳定与落地缓冲</p>
+    <p class="co-t" style="--x:138;--y:442;--fs:13;--lift:3;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">专项耐力间歇跑</p>
+    <h3 class="co-t co-cardtitle" style="--x:764;--y:345;--fs:20;--lift:6;--fw:700;--lh:1.55000;--ls:0;--c:#2b2b2b">团队对抗训练</h3>
+    <p class="co-t" style="--x:764;--y:375;--fs:12;--lift:3;--fw:400;--lh:1.58333;--ls:0;--c:#787b81">小场对抗与比分压力下的决策</p>
+    <p class="co-t" style="--x:778;--y:399;--fs:13;--lift:4;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">3v3 / 5v5 小场对抗</p>
+    <p class="co-t" style="--x:778;--y:421;--fs:13;--lift:4;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">比分落后时的进攻选择</p>
+    <p class="co-t" style="--x:778;--y:443;--fs:13;--lift:4;--fw:400;--lh:1.53846;--ls:0;--c:#3b3f46">赛前模拟与赛后复盘</p>
+  </section>
+
+  <!-- ---------- 学员考核方式 · y=2130..2540 ---------- -->
+  <section class="co-sec reveal" aria-labelledby="co-assess-title">
+    <img class="co-plate" src="assets/psd/courses/05-courses-assess.png" width="1440" height="410" alt="" />
+    <h2 class="co-t" id="co-assess-title" style="--x:100;--y:42;--fs:32;--lift:11;--fw:700;--lh:1.56250;--ls:0;--c:#2b2b2b">学员考核方式</h2>
+    <p class="co-t" style="--x:100;--y:91;--fs:16;--lift:5;--fw:400;--lh:1.56250;--ls:0;--c:#787b81">四个维度综合评定，每期出具一份成长报告</p>
+    <h3 class="co-t" style="--x:186;--y:185;--fs:18;--lift:6;--fw:700;--lh:1.55556;--ls:0;--c:#2b2b2b">技术考核</h3>
+    <p class="co-t co-num" style="--x:136;--y:195;--fs:18;--lift:7;--fw:700;--lh:1.55556;--ls:0;--c:#f57c1f">01</p>
+    <p class="co-t co-weight" style="--x:186;--y:215;--fs:22;--lift:8;--fw:700;--lh:1.54545;--ls:0;--c:#f57c1f">30%</p>
+    <p class="co-t" style="--x:124;--y:273;--fs:12;--lift:4;--fw:400;--lh:1.66667;--ls:0;--c:#787b81">传接成功率、出手稳定性、<br />接盘范围与动作规范</p>
+    <h3 class="co-t" style="--x:503;--y:185;--fs:18;--lift:6;--fw:700;--lh:1.55556;--ls:0;--c:#2b2b2b">战术考核</h3>
+    <p class="co-t co-num" style="--x:453;--y:195;--fs:18;--lift:7;--fw:700;--lh:1.55556;--ls:0;--c:#2360a8">02</p>
+    <p class="co-t co-weight" style="--x:503;--y:215;--fs:22;--lift:8;--fw:700;--lh:1.54545;--ls:0;--c:#2360a8">25%</p>
+    <p class="co-t" style="--x:441;--y:273;--fs:12;--lift:4;--fw:400;--lh:1.66667;--ls:0;--c:#787b81">跑位选择、战术执行、<br />场上沟通与呼应</p>
+    <h3 class="co-t" style="--x:820;--y:185;--fs:18;--lift:6;--fw:700;--lh:1.55556;--ls:0;--c:#2b2b2b">实战比赛考核</h3>
+    <p class="co-t co-num" style="--x:770;--y:195;--fs:18;--lift:7;--fw:700;--lh:1.55556;--ls:0;--c:#5dbb63">03</p>
+    <p class="co-t co-weight" style="--x:820;--y:215;--fs:22;--lift:8;--fw:700;--lh:1.54545;--ls:0;--c:#5dbb63">30%</p>
+    <p class="co-t" style="--x:758;--y:273;--fs:12;--lift:4;--fw:400;--lh:1.66667;--ls:0;--c:#787b81">对抗表现、决策质量、<br />失误控制与抗压能力</p>
+    <h3 class="co-t" style="--x:1137;--y:185;--fs:18;--lift:6;--fw:700;--lh:1.55556;--ls:0;--c:#2b2b2b">日常综合考评</h3>
+    <p class="co-t co-num" style="--x:1087;--y:195;--fs:18;--lift:7;--fw:700;--lh:1.55556;--ls:0;--c:#dd6a12">04</p>
+    <p class="co-t co-weight" style="--x:1137;--y:215;--fs:22;--lift:8;--fw:700;--lh:1.54545;--ls:0;--c:#dd6a12">15%</p>
+    <p class="co-t" style="--x:1075;--y:273;--fs:12;--lift:4;--fw:400;--lh:1.66667;--ls:0;--c:#787b81">出勤、专注度、团队协作<br />与赛场礼仪</p>
+
+    <!-- 序号圈：PSD 里压在序号文字上（合成图中数字不可见），按同一层次画在序号之后 -->
+    <span class="co-ring" aria-hidden="true" style="--x:126;--y:184;--w:48;--h:48;--fill:#feede0;"></span>
+    <span class="co-ring" aria-hidden="true" style="--x:443;--y:184;--w:48;--h:48;--fill:#e8f1fa;"></span>
+    <span class="co-ring" aria-hidden="true" style="--x:760;--y:184;--w:48;--h:48;--fill:#eef6dc;"></span>
+    <span class="co-ring" aria-hidden="true" style="--x:1077;--y:184;--w:48;--h:48;--fill:#fff0e2;"></span>
+    <p class="co-t" style="--x:100;--y:377;--fs:12;--lift:3;--fw:400;--lh:1.58333;--ls:0;--c:#787b81">考核结果只用于分层与教学调整，不排名、不公开。</p>
+  </section>
+
+  <!-- ---------- 训练安全保障 · y=2540..2840 ---------- -->
+  <section class="co-sec reveal" aria-labelledby="co-safety-title">
+    <img class="co-plate" src="assets/psd/courses/06-courses-safety.png" width="1440" height="300" alt="" />
+    <h2 class="co-t" id="co-safety-title" style="--x:100;--y:42;--fs:32;--lift:11;--fw:700;--lh:1.56250;--ls:0;--c:#2b2b2b">训练安全保障</h2>
+    <p class="co-t" style="--x:100;--y:91;--fs:16;--lift:5;--fw:400;--lh:1.56250;--ls:0;--c:#787b81">把风险挡在训练之外，让家长放心把孩子交给我们</p>
+    <h3 class="co-t" style="--x:114;--y:137;--fs:16;--lift:5;--fw:700;--lh:1.56250;--ls:0;--c:#2b2b2b">课前规范</h3>
+    <p class="co-t" style="--x:122;--y:167;--fs:12.5;--lift:3;--fw:400;--lh:1.52000;--ls:0;--c:#3b3f46">充分热身 10 分钟</p>
+    <p class="co-t" style="--x:121;--y:191;--fs:12.5;--lift:3;--fw:400;--lh:1.52000;--ls:0;--c:#3b3f46">检查护具与指甲长度</p>
+    <p class="co-t" style="--x:122;--y:215;--fs:12.5;--lift:3;--fw:400;--lh:1.52000;--ls:0;--c:#3b3f46">确认当日身体状态</p>
+    <h3 class="co-t" style="--x:537;--y:137;--fs:16;--lift:5;--fw:700;--lh:1.56250;--ls:0;--c:#2b2b2b">课后规范</h3>
+    <p class="co-t" style="--x:545;--y:167;--fs:12.5;--lift:3;--fw:400;--lh:1.52000;--ls:0;--c:#3b3f46">拉伸放松与及时补水</p>
+    <p class="co-t" style="--x:545;--y:191;--fs:12.5;--lift:3;--fw:400;--lh:1.52000;--ls:0;--c:#3b3f46">器材清点归位</p>
+    <p class="co-t" style="--x:545;--y:215;--fs:12.5;--lift:3;--fw:400;--lh:1.52000;--ls:0;--c:#3b3f46">训练反馈与家长同步</p>
+    <h3 class="co-t" style="--x:960;--y:137;--fs:16;--lift:5;--fw:700;--lh:1.56250;--ls:0;--c:#2b2b2b">场地器材管理</h3>
+    <p class="co-t" style="--x:968;--y:167;--fs:12.5;--lift:3;--fw:400;--lh:1.52000;--ls:0;--c:#3b3f46">每日场地安全检查</p>
+    <p class="co-t" style="--x:968;--y:191;--fs:12.5;--lift:3;--fw:400;--lh:1.52000;--ls:0;--c:#3b3f46">护具定期更换</p>
+    <p class="co-t" style="--x:968;--y:215;--fs:12.5;--lift:3;--fw:400;--lh:1.52000;--ls:0;--c:#3b3f46">急救包与冰袋常备</p>
+    <p class="co-t co-slogan" style="--x:124;--y:249;--fs:14;--lift:4;--fw:700;--lh:1.57143;--ls:0;--c:#4c6b1e">安全第一 · 教练持证上岗 · 场地每日检查 · 学员意外险全覆盖</p>
+
+    <!-- 标语框：PSD 里这一层压在标语文字之上（合成图中标语不可见），
+         这里按同样的层次画在文字之后；想让标语显示，把这一层移到文字前面即可 -->
+    <span class="co-box" aria-hidden="true" style="--x:100;--y:240;--w:1240;--h:42;--r:10;--fill:#eef6dc;"></span>
+  </section>
+
+</main>
+
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer__rule"></div>
+    <p class="footer__links">
+      友情链接
+      <a href="about.html">俱乐部介绍</a><span>|</span>
+      <a href="courses.html">课程与训练</a><span>|</span>
+      <a href="events.html">赛事活动</a><span>|</span>
+      <a href="gear.html">装备与场地</a><span>|</span>
+      <a href="module-1.html">特色模块</a>
+    </p>
+    <p class="footer__row"><span>电话 400-123-4567</span><span>邮箱 hello@frisbee-youth.club</span></p>
+    <p class="footer__addr">地址 青少年户外运动中心</p>
+    <p class="footer__copy">© 2026 飞盘少年 · 青少年户外飞盘俱乐部 版权所有</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/vendor/vue3.js"></script>
+<script src="assets/js/pages/courses.js"></script>
+</body>
+</html>

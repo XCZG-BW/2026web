@@ -1,0 +1,108 @@
+@charset "UTF-8";
+
+/* =========================================================================
+   俱乐部介绍页（按 飞盘少年-俱乐部介绍.psd 还原 · 1440×3000 设计稿）
+   -------------------------------------------------------------------------
+   坐标体系：--x / --y / --fs / --lift 都是 PSD 里的像素值（纯数字），
+   由 --s 统一换算成当前宽度下的长度：
+       --s = min(100vw, 1440px) / 1440   →  1440 宽时 --s 正好是 1px
+   文字定位：--x / --y 是 PSD 文字层的「墨迹框」左边与顶边。CSS 的 top 是
+   行盒顶边而不是墨迹顶边，两者差 --lift（含半行距 + 字体上沿 - 实际字形上沿，
+   由 assets/…/about 的标定页逐条实测得出，见 _psd-work/measure_lifts.py）。
+   因此渲染位置 = calc((--y − --lift) × --s)，1440 宽时与设计稿像素对齐。
+   动效参数集中在下面 :root 里。
+
+   与设计稿的两处「有意识的修正」（都只动文字，不动底图）：
+     · 教练卡「赵二」PSD 里比同卡的头像/说明/标签偏左 10px，已按卡片中心
+       对齐（同排其余三人本来就是居中的）；
+     · `SINCE 2019` 按设计稿的墨量改成 700。
+   ========================================================================= */
+:root {
+  --ab-reveal-dur: 0.75s;                     /* 区块入场时长（与 .reveal 一致） */
+  --ab-reveal-shift: 18px;                    /* 入场位移 */
+  --ab-reveal-stagger: 0.06s;                 /* 逐个区块的延迟步长（about.js 读取） */
+  --ab-hover-dur: 0.26s;                      /* 文字链接悬停时长 */
+  --ab-ease: cubic-bezier(0.22, 0.68, 0.24, 1);
+}
+
+/* ---------- 页面主体 ---------- */
+.ab {
+  --s: calc(min(100vw, 1440px) / 1440);
+  width: min(100vw, 1440px);
+  margin-inline: auto;
+  background: #fff;
+  overflow: hidden;              /* 滚动条吃掉宽度时，右侧出血自然裁掉 */
+}
+
+.ab-sec {
+  position: relative;
+}
+
+.ab-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 设计稿里的文字（真实 DOM，按 PSD 墨迹框绝对定位） ---------- */
+.ab-t {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc((var(--y) - var(--lift)) * var(--s));
+  margin: 0;
+  font-size: calc(var(--fs) * var(--s));
+  line-height: 1.75;             /* = PSD Leading / FontSize（全页统一 1.75） */
+  letter-spacing: calc(var(--ls, 0) * var(--s));
+  font-weight: var(--fw, 400);
+  color: var(--c, #2b2b2b);
+  white-space: nowrap;
+}
+
+/* 多行且居中的文字：--x 给的是墨迹中心 */
+.ab-t--c {
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+/* ---------- 可点的文字 ---------- */
+.ab-t--cta {
+  transition: opacity var(--ab-hover-dur) var(--ab-ease);
+}
+
+.ab-t--cta:hover {
+  opacity: 0.82;
+}
+
+/* 区块入场：参数取自 :root（site.css 的 .reveal 只给默认值 0.75s / 18px） */
+.ab .reveal {
+  transition-duration: var(--ab-reveal-dur);
+}
+
+.ab .reveal:not(.is-in) {
+  transform: translateY(var(--ab-reveal-shift));
+}
+
+/* 区块之间的留白（PSD 里是纯白） */
+.ab-gap {
+  height: calc(var(--g) * var(--s));
+}
+
+/* ---------- 静态预览（截图 / 打印）：关掉一切动画 ---------- */
+html.ab-static .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* ---------- 响应式：版面按比例整体缩放，只收紧交互 ---------- */
+@media (max-width: 900px) {
+  .ab-t--cta:hover {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-t--cta {
+    transition: none;
+  }
+}

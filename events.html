@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="飞盘少年赛事活动：校际联赛、夏令营与友谊赛。" />
+<title>赛事活动 · 飞盘少年 | 青少年户外飞盘俱乐部</title>
+<link rel="stylesheet" href="assets/css/site.css" />
+<link rel="stylesheet" href="assets/css/pages.css" />
+<link rel="stylesheet" href="assets/css/pages/events.css" />
+</head>
+<body data-page="events">
+
+<header class="header" id="header">
+  <div class="header__inner">
+    <a class="brand" href="index.html" aria-label="飞盘少年 · 青少年户外飞盘俱乐部">
+      <img src="assets/psd/logo.png" width="300" height="54" alt="飞盘少年 · 青少年户外飞盘俱乐部" />
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a class="nav__link" href="index.html" data-nav="home">首页</a>
+      <a class="nav__link" href="about.html" data-nav="about">俱乐部介绍</a>
+      <a class="nav__link" href="courses.html" data-nav="courses">课程与训练</a>
+      <a class="nav__link" href="events.html" data-nav="events">赛事活动</a>
+      <a class="nav__link" href="gear.html" data-nav="gear">装备与场地</a>
+
+      <div class="nav__item" id="moduleItem">
+        <button class="nav__link nav__toggle" id="moduleToggle" type="button"
+                aria-haspopup="true" aria-expanded="false" aria-controls="moduleMenu" data-nav="modules">
+          特色模块
+          <svg class="nav__caret" viewBox="0 0 10 6" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <ul class="submenu" id="moduleMenu" role="menu" aria-label="特色模块">
+          <li role="none">
+            <a class="submenu__item" href="module-1.html" role="menuitemradio" aria-checked="false" data-nav="module-1">
+              特色模块1
+              <svg class="submenu__check" viewBox="0 0 12 10" aria-hidden="true">
+                <path d="M1 5.2 4.2 8.4 11 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+          <li role="none">
+            <a class="submenu__item" href="module-2.html" role="menuitemradio" aria-checked="false" data-nav="module-2">
+              特色模块2
+              <svg class="submenu__check" viewBox="0 0 12 10" aria-hidden="true">
+                <path d="M1 5.2 4.2 8.4 11 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <a class="nav__link" href="join.html" data-nav="join">加入我们</a>
+    </nav>
+
+    <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main class="ev" id="top">
+
+  <!-- ---------- hero · y=90..660 ---------- -->
+  <section class="ev-sec ev-hero reveal" id="hero" aria-labelledby="hero-title">
+    <img class="ev-plate" src="assets/psd/events/01-events-hero.png" width="1440" height="570" alt="" />
+    <a class="ev-cta" href="#signup" aria-label="查看赛程" style="--x:100;--y:296;">
+      <span>查看赛程</span>
+      <svg viewBox="0 0 20 8" aria-hidden="true">
+        <path d="M0 4h17M13.6 1 17.6 4l-4 3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+    <p class="ev-t" style="--x:99;--y:110;--fs:15;--lift:6;--c:#f57c1f;--fw:700;--lh:1.5467;--ls:3.000;">FLYING DISC · EVENTS</p>
+    <h1 class="ev-t" id="hero-title" style="--x:99;--y:138;--fs:48;--lift:16;--c:#1f2937;--fw:700;--lh:1.5500;--ls:0.000;">赛事活动</h1>
+    <p class="ev-t" style="--x:98;--y:202;--fs:32;--lift:12;--c:#2377d5;--fw:700;--lh:1.5500;--ls:2.560;">EVENTS</p>
+    <p class="ev-t" style="--x:100;--y:252;--fs:15;--lift:4;--c:#6b7280;--fw:400;--lh:1.5467;--ls:0.000;">报名中 · 即将开赛 · 往期回顾｜青少年飞盘联赛 2026 赛季</p>
+  </section>
+
+  <!-- ---------- filter · y=660..880 ---------- -->
+  <section class="ev-sec ev-filter reveal" id="filter" aria-labelledby="filter-title">
+    <img class="ev-plate" src="assets/psd/events/02-events-filter.png" width="1440" height="220" alt="" />
+    <div class="ev-pills" role="group" aria-label="赛事筛选">
+      <a class="ev-shape ev-pill" href="#signup" data-tag="all" aria-label="全部" aria-current="true" style="--x:100;--y:140;--w:96;--h:40;"></a>
+      <a class="ev-shape ev-pill" href="#signup" data-tag="open" aria-label="报名中" aria-current="false" style="--x:208;--y:140;--w:106;--h:40;"></a>
+      <a class="ev-shape ev-pill" href="#upcoming" data-tag="soon" aria-label="即将开赛" aria-current="false" style="--x:326;--y:140;--w:120;--h:40;"></a>
+      <a class="ev-shape ev-pill" href="#past" data-tag="done" aria-label="已结束" aria-current="false" style="--x:458;--y:140;--w:96;--h:40;"></a>
+    </div>
+    <div class="ev-select" style="--x:780;--y:140;--w:160;--h:40;">
+      <select data-prefix="城市" data-label="dd-city" aria-label="城市">
+        <option value="深圳" selected>深圳</option>
+        <option value="广州">广州</option>
+        <option value="东莞">东莞</option>
+        <option value="不限">不限</option>
+      </select>
+    </div>
+    <div class="ev-select" style="--x:960;--y:140;--w:160;--h:40;">
+      <select data-prefix="年龄组" data-label="dd-age" aria-label="年龄组">
+        <option value="U10">U10</option>
+        <option value="U12" selected>U12</option>
+        <option value="U15">U15</option>
+        <option value="不限">不限</option>
+      </select>
+    </div>
+    <div class="ev-select" style="--x:1140;--y:140;--w:160;--h:40;">
+      <select data-prefix="时间" data-label="dd-time" aria-label="时间">
+        <option value="本季度" selected>本季度</option>
+        <option value="本月">本月</option>
+        <option value="全年">全年</option>
+      </select>
+    </div>
+    <h2 class="ev-t" id="filter-title" style="--x:99;--y:40;--fs:32;--lift:10;--c:#1f2937;--fw:700;--lh:1.5500;--ls:0.000;">赛事筛选</h2>
+    <p class="ev-t" style="--x:100;--y:88;--fs:14;--lift:5;--c:#6b7280;--fw:400;--lh:1.5500;--ls:0.000;">按状态、城市、年龄组快速定位你想参加的比赛</p>
+    <p class="ev-t ev-t--c ev-pill-label ev-t--pass is-on" id="tag-all" aria-hidden="true" data-tag="all" style="--x:148;--y:151;--fs:15;--lift:5;--c:#ffffff;--fw:400;--lh:1.5467;--ls:0.000;">全部</p>
+    <p class="ev-t ev-t--c ev-pill-label ev-t--pass" id="tag-open" aria-hidden="true" data-tag="open" style="--x:261;--y:151;--fs:15;--lift:5;--c:#1f2937;--fw:400;--lh:1.5467;--ls:0.000;">报名中</p>
+    <p class="ev-t ev-t--c ev-pill-label ev-t--pass" id="tag-soon" aria-hidden="true" data-tag="soon" style="--x:386;--y:151;--fs:15;--lift:4;--c:#1f2937;--fw:400;--lh:1.5467;--ls:0.000;">即将开赛</p>
+    <p class="ev-t ev-t--c ev-pill-label ev-t--pass" id="tag-done" aria-hidden="true" data-tag="done" style="--x:506;--y:151;--fs:15;--lift:5;--c:#1f2937;--fw:400;--lh:1.5467;--ls:0.000;">已结束</p>
+    <p class="ev-t ev-t--pass" id="dd-city" aria-hidden="true" style="--x:794;--y:151;--fs:13;--lift:4;--c:#374151;--fw:400;--lh:1.5538;--ls:0.000;">城市 · 深圳</p>
+    <p class="ev-t ev-t--pass" id="dd-age" aria-hidden="true" style="--x:974;--y:151;--fs:13;--lift:4;--c:#374151;--fw:400;--lh:1.5538;--ls:0.000;">年龄组 · U12</p>
+    <p class="ev-t ev-t--pass" id="dd-time" aria-hidden="true" style="--x:1154;--y:151;--fs:13;--lift:4;--c:#374151;--fw:400;--lh:1.5538;--ls:0.000;">时间 · 本季度</p>
+  </section>
+
+  <!-- ---------- signup · y=880..1600 ---------- -->
+  <section class="ev-sec ev-signup reveal" id="signup" aria-labelledby="signup-title">
+    <img class="ev-plate" src="assets/psd/events/03-events-signup.png" width="1440" height="720" alt="" />
+    <span class="ev-shape ev-badge" aria-hidden="true" style="--x:116;--y:166;--w:72;--h:26;"></span>
+    <span class="ev-shape ev-badge" aria-hidden="true" style="--x:756;--y:166;--w:72;--h:26;"></span>
+    <div class="ev-shape ev-bar" aria-hidden="true" style="--x:124;--y:486;--w:552;--h:8;">
+      <i class="ev-bar__fill" style="--w:386"></i>
+    </div>
+    <div class="ev-shape ev-bar" aria-hidden="true" style="--x:764;--y:486;--w:552;--h:8;">
+      <i class="ev-bar__fill" style="--w:440"></i>
+    </div>
+    <a class="ev-shape ev-btn-sm" href="join.html" aria-label="立即报名：2026 深圳青少年飞盘公开赛" style="--x:124;--y:520;--w:140;--h:44;"></a>
+    <a class="ev-shape ev-btn-sm" href="join.html" aria-label="立即报名：春季飞盘训练营 · 第 4 期" style="--x:764;--y:520;--w:140;--h:44;"></a>
+    <h2 class="ev-t" id="signup-title" style="--x:100;--y:50;--fs:32;--lift:10;--c:#1f2937;--fw:700;--lh:1.5500;--ls:0.000;">正在报名</h2>
+    <p class="ev-t" style="--x:100;--y:98;--fs:14;--lift:5;--c:#6b7280;--fw:400;--lh:1.5500;--ls:0.000;">名额有限，先到先得 —— 点开卡片查看竞赛规程</p>
+    <p class="ev-t ev-t--c" style="--x:152;--y:171;--fs:12;--lift:4;--c:#ffffff;--fw:700;--lh:1.5500;--ls:0.000;">报名中</p>
+    <p class="ev-t" style="--x:123;--y:370;--fs:22;--lift:6;--c:#1f2937;--fw:700;--lh:1.5500;--ls:0.000;">2026 深圳青少年飞盘公开赛</p>
+    <p class="ev-t" style="--x:124;--y:410;--fs:14;--lift:5;--c:#6b7280;--fw:400;--lh:1.5500;--ls:0.000;">时间  12月06日 09:00 — 17:00</p>
+    <p class="ev-t" style="--x:124;--y:434;--fs:14;--lift:5;--c:#6b7280;--fw:400;--lh:1.5500;--ls:0.000;">地点  深圳湾体育中心 · 副场</p>
+    <p class="ev-t" style="--x:124;--y:458;--fs:14;--lift:5;--c:#6b7280;--fw:400;--lh:1.5500;--ls:0.000;">组别  U12 / U15 混合组</p>
+    <p class="ev-t" style="--x:123;--y:500;--fs:13;--lift:4;--c:#f57c1f;--fw:700;--lh:1.5538;--ls:0.000;">已报 42 / 60</p>
+    <p class="ev-t ev-t--c ev-t--cta ev-t--pass" aria-hidden="true" style="--x:194;--y:534;--fs:15;--lift:5;--c:#ffffff;--fw:700;--lh:1.5467;--ls:0.000;">立即报名</p>
+    <p class="ev-t ev-t--c" style="--x:792;--y:171;--fs:12;--lift:4;--c:#ffffff;--fw:700;--lh:1.5500;--ls:0.000;">报名中</p>
+    <p class="ev-t" style="--x:764;--y:370;--fs:22;--lift:6;--c:#1f2937;--fw:700;--lh:1.5500;--ls:0.000;">春季飞盘训练营 · 第 4 期</p>
+    <p class="ev-t" style="--x:764;--y:410;--fs:14;--lift:5;--c:#6b7280;--fw:400;--lh:1.5500;--ls:0.000;">时间  12月14日 起 每周六 14:00</p>
+    <p class="ev-t" style="--x:764;--y:434;--fs:14;--lift:4;--c:#6b7280;--fw:400;--lh:1.5500;--ls:0.000;">地点  青少年户外运动中心</p>
+    <p class="ev-t" style="--x:764;--y:458;--fs:14;--lift:5;--c:#6b7280;--fw:400;--lh:1.5500;--ls:0.000;">组别  U10 入门组</p>
+    <p class="ev-t" style="--x:763;--y:500;--fs:13;--lift:4;--c:#f57c1f;--fw:700;--lh:1.5538;--ls:0.000;">已报 51 / 64</p>
+    <p class="ev-t ev-t--c ev-t--cta ev-t--pass" aria-hidden="true" style="--x:834;--y:534;--fs:15;--lift:5;--c:#ffffff;--fw:700;--lh:1.5467;--ls:0.000;">立即报名</p>
+    <p class="ev-t ev-t--cta" style="--x:665;--y:620;--fs:15;--lift:4;--c:#f57c1f;--fw:700;--lh:1.5467;--ls:0.000;">查看全部赛事 →</p>
+  </section>
+
+  <!-- ---------- upcoming · y=1600..2030 ---------- -->
+  <section class="ev-sec ev-upcoming reveal" id="upcoming" aria-labelledby="upcoming-title">
+    <img class="ev-plate" src="assets/psd/events/04-events-upcoming.png" width="1440" height="430" alt="" />
+    <span class="ev-shape ev-date" aria-hidden="true" style="--x:120;--y:170;--w:88;--h:88;"></span>
+    <span class="ev-shape ev-date" aria-hidden="true" style="--x:550;--y:170;--w:88;--h:88;"></span>
+    <span class="ev-shape ev-date" aria-hidden="true" style="--x:980;--y:170;--w:88;--h:88;"></span>
+    <h2 class="ev-t" id="upcoming-title" style="--x:99;--y:50;--fs:32;--lift:10;--c:#1f2937;--fw:700;--lh:1.5500;--ls:0.000;">即将开赛</h2>
+    <p class="ev-t" style="--x:100;--y:98;--fs:14;--lift:5;--c:#6b7280;--fw:400;--lh:1.5500;--ls:0.000;">下一场，就是你的首秀</p>
+    <p class="ev-t ev-t--c" style="--x:164;--y:184;--fs:13;--lift:4;--c:#ffffff;--fw:400;--lh:1.5538;--ls:0.000;">12月</p>
+    <p class="ev-t ev-t--c" style="--x:164;--y:204;--fs:32;--lift:12;--c:#ffffff;--fw:700;--lh:1.5500;--ls:0.000;">06</p>
+    <p class="ev-t" style="--x:228;--y:180;--fs:18;--lift:5;--c:#1f2937;--fw:700;--lh:1.5500;--ls:0.000;">深圳湾公开赛</p>
+    <p class="ev-t" style="--x:228;--y:212;--fs:13;--lift:4;--c:#6b7280;--fw:400;--lh:1.5538;--ls:0.000;">深圳湾体育中心</p>
+    <p class="ev-t" style="--x:227;--y:236;--fs:13;--lift:4;--c:#6b7280;--fw:400;--lh:1.5538;--ls:0.000;">U12 混合组</p>
+    <p class="ev-t ev-t--cta" style="--x:228;--y:292;--fs:13;--lift:3;--c:#f57c1f;--fw:700;--lh:1.5538;--ls:0.000;">赛程详情 →</p>
+    <p class="ev-t ev-t--c" style="--x:594;--y:184;--fs:13;--lift:4;--c:#ffffff;--fw:400;--lh:1.5538;--ls:0.000;">12月</p>
+    <p class="ev-t ev-t--c" style="--x:594;--y:204;--fs:32;--lift:12;--c:#ffffff;--fw:700;--lh:1.5500;--ls:0.000;">14</p>
+    <p class="ev-t" style="--x:658;--y:180;--fs:18;--lift:5;--c:#1f2937;--fw:700;--lh:1.5500;--ls:0.000;">周六训练营</p>
+    <p class="ev-t" style="--x:658;--y:212;--fs:13;--lift:4;--c:#6b7280;--fw:400;--lh:1.5538;--ls:0.000;">青少年户外运动中心</p>
+    <p class="ev-t" style="--x:657;--y:236;--fs:13;--lift:4;--c:#6b7280;--fw:400;--lh:1.5538;--ls:0.000;">U10 入门组</p>
+    <p class="ev-t ev-t--cta" style="--x:658;--y:292;--fs:13;--lift:3;--c:#f57c1f;--fw:700;--lh:1.5538;--ls:0.000;">赛程详情 →</p>
+    <p class="ev-t ev-t--c" style="--x:1024;--y:184;--fs:13;--lift:4;--c:#ffffff;--fw:400;--lh:1.5538;--ls:0.000;">01月</p>
+    <p class="ev-t ev-t--c" style="--x:1024;--y:204;--fs:32;--lift:12;--c:#ffffff;--fw:700;--lh:1.5500;--ls:0.000;">05</p>
+    <p class="ev-t" style="--x:1088;--y:180;--fs:18;--lift:5;--c:#1f2937;--fw:700;--lh:1.5500;--ls:0.000;">新年邀请赛</p>
+    <p class="ev-t" style="--x:1088;--y:212;--fs:13;--lift:4;--c:#6b7280;--fw:400;--lh:1.5538;--ls:0.000;">龙岗大运中心</p>
+    <p class="ev-t" style="--x:1087;--y:236;--fs:13;--lift:4;--c:#6b7280;--fw:400;--lh:1.5538;--ls:0.000;">U15 公开组</p>
+    <p class="ev-t ev-t--cta" style="--x:1088;--y:292;--fs:13;--lift:3;--c:#f57c1f;--fw:700;--lh:1.5538;--ls:0.000;">赛程详情 →</p>
+  </section>
+
+  <!-- ---------- past · y=2180..2620 ---------- -->
+  <section class="ev-sec ev-past reveal" id="past" aria-labelledby="past-title">
+    <img class="ev-plate" src="assets/psd/events/05-events-past.png" width="1440" height="440" alt="" />
+    <span class="ev-shape ev-play" aria-hidden="true" style="--x:227;--y:212;--w:56;--h:56;">
+      <svg viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0 16 9 0 18Z" fill="#f57c1f" /></svg>
+    </span>
+    <span class="ev-shape ev-play" aria-hidden="true" style="--x:537;--y:212;--w:56;--h:56;">
+      <svg viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0 16 9 0 18Z" fill="#f57c1f" /></svg>
+    </span>
+    <span class="ev-shape ev-play" aria-hidden="true" style="--x:847;--y:212;--w:56;--h:56;">
+      <svg viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0 16 9 0 18Z" fill="#f57c1f" /></svg>
+    </span>
+    <span class="ev-shape ev-play" aria-hidden="true" style="--x:1157;--y:212;--w:56;--h:56;">
+      <svg viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0 16 9 0 18Z" fill="#f57c1f" /></svg>
+    </span>
+    <h2 class="ev-t" id="past-title" style="--x:100;--y:50;--fs:32;--lift:10;--c:#1f2937;--fw:700;--lh:1.5500;--ls:0.000;">往期回顾</h2>
+    <p class="ev-t" style="--x:100;--y:98;--fs:14;--lift:4;--c:#6b7280;--fw:400;--lh:1.5500;--ls:0.000;">看看上一季的精彩瞬间</p>
+    <p class="ev-t" style="--x:126;--y:270;--fs:15;--lift:4;--c:#ffffff;--fw:700;--lh:1.5467;--ls:0.000;">城市联赛 · 第 3 站</p>
+    <p class="ev-t" style="--x:126;--y:298;--fs:12;--lift:5;--c:#d6e4f5;--fw:400;--lh:1.5500;--ls:0.000;">2026.03.14</p>
+    <p class="ev-t" style="--x:436;--y:270;--fs:15;--lift:4;--c:#ffffff;--fw:700;--lh:1.5467;--ls:0.000;">春季训练营 结营赛</p>
+    <p class="ev-t" style="--x:436;--y:298;--fs:12;--lift:5;--c:#d6e4f5;--fw:400;--lh:1.5500;--ls:0.000;">2026.05.22</p>
+    <p class="ev-t" style="--x:745;--y:270;--fs:15;--lift:4;--c:#ffffff;--fw:700;--lh:1.5467;--ls:0.000;">U12 校际邀请赛</p>
+    <p class="ev-t" style="--x:746;--y:298;--fs:12;--lift:5;--c:#d6e4f5;--fw:400;--lh:1.5500;--ls:0.000;">2026.09.08</p>
+    <p class="ev-t" style="--x:1056;--y:270;--fs:15;--lift:4;--c:#ffffff;--fw:700;--lh:1.5467;--ls:0.000;">夏季嘉年华 2025</p>
+    <p class="ev-t" style="--x:1056;--y:298;--fs:12;--lift:5;--c:#d6e4f5;--fw:400;--lh:1.5500;--ls:0.000;">2025.08.30</p>
+  </section>
+
+  <!-- ---------- notice · y=2620..2860 ---------- -->
+  <section class="ev-sec ev-notice reveal" id="notice" aria-labelledby="notice-title">
+    <img class="ev-plate" src="assets/psd/events/06-events-notice.png" width="1440" height="240" alt="" />
+    <span class="ev-shape ev-step" aria-hidden="true" style="--x:100;--y:86;--w:28;--h:28;"></span>
+    <span class="ev-shape ev-step" aria-hidden="true" style="--x:420;--y:86;--w:28;--h:28;"></span>
+    <span class="ev-shape ev-step" aria-hidden="true" style="--x:740;--y:86;--w:28;--h:28;"></span>
+    <span class="ev-shape ev-step" aria-hidden="true" style="--x:1060;--y:86;--w:28;--h:28;"></span>
+    <img class="ev-stepicon" src="assets/psd/events/icons/step1.png" width="36" height="26" alt="" style="--x:140;--y:87;--w:36;--h:26;" />
+    <img class="ev-stepicon" src="assets/psd/events/icons/step2.png" width="36" height="23" alt="" style="--x:460;--y:88;--w:36;--h:23;" />
+    <img class="ev-stepicon" src="assets/psd/events/icons/step3.png" width="24" height="36" alt="" style="--x:792;--y:82;--w:24;--h:36;" />
+    <img class="ev-stepicon" src="assets/psd/events/icons/step4.png" width="33" height="36" alt="" style="--x:1103;--y:82;--w:33;--h:36;" />
+    <h2 class="ev-t" id="notice-title" style="--x:100;--y:40;--fs:32;--lift:10;--c:#1f2937;--fw:700;--lh:1.5500;--ls:0.000;">报名须知</h2>
+    <p class="ev-t ev-t--c" style="--x:114;--y:91;--fs:14;--lift:5;--c:#ffffff;--fw:700;--lh:1.5500;--ls:0.000;">1</p>
+    <p class="ev-t" style="--x:188;--y:92;--fs:15;--lift:5;--c:#1f2937;--fw:700;--lh:1.5467;--ls:0.000;">在线提交资料</p>
+    <p class="ev-t" style="--x:100;--y:140;--fs:13;--lift:4;--c:#6b7280;--fw:400;--lh:1.5385;--ls:0.000;">填写队伍与球员信息，<br />1 个工作日内审核</p>
+    <p class="ev-t ev-t--c" style="--x:434;--y:91;--fs:14;--lift:5;--c:#ffffff;--fw:700;--lh:1.5500;--ls:0.000;">2</p>
+    <p class="ev-t" style="--x:508;--y:92;--fs:15;--lift:5;--c:#1f2937;--fw:700;--lh:1.5467;--ls:0.000;">缴纳报名费</p>
+    <p class="ev-t" style="--x:420;--y:140;--fs:13;--lift:4;--c:#6b7280;--fw:400;--lh:1.5385;--ls:0.000;">按组别支付，支持微信<br />或对公转账</p>
+    <p class="ev-t ev-t--c" style="--x:754;--y:91;--fs:14;--lift:5;--c:#ffffff;--fw:700;--lh:1.5500;--ls:0.000;">3</p>
+    <p class="ev-t" style="--x:828;--y:92;--fs:15;--lift:4;--c:#1f2937;--fw:700;--lh:1.5467;--ls:0.000;">领取参赛包</p>
+    <p class="ev-t" style="--x:740;--y:140;--fs:13;--lift:4;--c:#6b7280;--fw:400;--lh:1.5385;--ls:0.000;">赛前 7 天到店领取<br />号码布与队服</p>
+    <p class="ev-t ev-t--c" style="--x:1074;--y:91;--fs:14;--lift:5;--c:#ffffff;--fw:700;--lh:1.5500;--ls:0.000;">4</p>
+    <p class="ev-t" style="--x:1148;--y:92;--fs:15;--lift:5;--c:#1f2937;--fw:700;--lh:1.5467;--ls:0.000;">到场签到</p>
+    <p class="ev-t" style="--x:1060;--y:140;--fs:13;--lift:4;--c:#6b7280;--fw:400;--lh:1.5385;--ls:0.000;">开赛前 45 分钟签到，<br />迟到视为弃权</p>
+  </section>
+</main>
+
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer__rule"></div>
+    <p class="footer__links">
+      友情链接
+      <a href="about.html">俱乐部介绍</a><span>|</span>
+      <a href="courses.html">课程与训练</a><span>|</span>
+      <a href="events.html">赛事活动</a><span>|</span>
+      <a href="gear.html">装备与场地</a><span>|</span>
+      <a href="module-1.html">特色模块</a>
+    </p>
+    <p class="footer__row"><span>电话 400-123-4567</span><span>邮箱 hello@frisbee-youth.club</span></p>
+    <p class="footer__addr">地址 青少年户外运动中心</p>
+    <p class="footer__copy">© 2026 飞盘少年 · 青少年户外飞盘俱乐部 版权所有</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages/events.js"></script>
+</body>
+</html>

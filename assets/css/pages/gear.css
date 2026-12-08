@@ -1,0 +1,175 @@
+@charset "UTF-8";
+
+/* =========================================================================
+   装备与场地页（按 飞盘少年_装备与场地.psd 还原 · 1440 设计稿）
+   -------------------------------------------------------------------------
+   坐标体系：--x / --y / --fs / --lift 都是 PSD 里的像素值（纯数字），
+   由 --s 统一换算成当前宽度下的长度：
+        --s = min(100vw, 1440px) / 1440   →  1440 宽时 --s 正好是 1px
+   文字定位：--x / --y 是 PSD 文字层的「墨迹框」左边与顶边。CSS 的 top 是
+   行盒顶边而不是墨迹顶边，两者差 --lift（逐条实测，见 _psd-work 标定脚本）。
+   --lh / --ls 逐条从 PSD 读出（本稿 Leading/字号 1.2 到 1.95 都有，不要用
+   全局值）。说明文字的硬换行照 PSD 用 <br /> 断开，不让浏览器自动折行。
+
+   三段连续、无白缝：Banner 540 / 01 专业活动场地 870 / 02 配套运动装备 1340，
+   每段一张整段底图（含底色、卡片底板与投影、照片），文字是真 DOM。
+   交给 CSS 画：Banner 橙色短线与开放状态点、7 个角标底、05 三个小方点、
+   CTA 白卡与橙色按钮 —— 底图里这些图层已隐藏，高 DPI 下没有位图毛边。
+   动效参数集中在下面 :root 里。
+   ========================================================================= */
+:root {
+  --ge-reveal-dur: 0.75s;                     /* 区块入场时长（与 .reveal 一致） */
+  --ge-reveal-shift: 18px;                    /* 入场位移 */
+  --ge-reveal-stagger: 0.09s;                 /* 逐个区块的延迟步长（gear.js 读取） */
+  --ge-hover-dur: 0.26s;                      /* 悬停时长 */
+  --ge-ease: cubic-bezier(0.22, 0.68, 0.24, 1);
+
+  --ge-page: #f7faf5;                         /* 页面底色（不是纯白） */
+  --ge-band: #edf6e5;                         /* 02 段浅草绿 */
+  --ge-orange: #f57c1f;                       /* CTA 按钮 */
+  --ge-amber: #f2701d;                        /* Banner 短线 / 序号 */
+  --ge-ink: #102a43;                          /* 标题 */
+  --ge-body: #5c7186;                         /* 说明 */
+  --ge-green: #6fa83c;                        /* 英文标 */
+}
+
+/* ---------- 页面主体 ---------- */
+.ge {
+  --s: calc(min(100vw, 1440px) / 1440);
+  width: min(100vw, 1440px);
+  margin-inline: auto;
+  background: var(--ge-page);
+  overflow: hidden;              /* 老浏览器兜底：右侧出血裁掉 */
+  overflow: clip;                /* 只裁切、不生成滚动容器（否则锚点会滚动整页容器） */
+}
+
+.ge-sec {
+  position: relative;
+  scroll-margin-top: 90px;       /* 吸顶导航高度，锚点跳转不被挡住 */
+}
+
+.ge-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 设计稿里的文字（真实 DOM，按 PSD 墨迹框绝对定位） ---------- */
+.ge-t {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc((var(--y) - var(--lift)) * var(--s));
+  margin: 0;
+  font-size: calc(var(--fs) * var(--s));
+  line-height: var(--lh, 1.8);   /* = PSD Leading / FontSize，逐条标定 */
+  letter-spacing: calc(var(--ls, 0) * var(--s));
+  font-weight: var(--fw, 400);
+  color: var(--c, #1f2937);
+  white-space: pre;              /* 保留双空格与 &nbsp;；多行用 <br /> 断 */
+}
+
+/* ---------- 由 CSS 重绘的形状 ---------- */
+.ge-shape {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+  box-sizing: border-box;
+}
+
+/* Banner 橙色短线：36×3，压在「装备与场地」上方 */
+.ge-line {
+  background: var(--ge-amber);
+}
+
+/* Banner 开放状态点：19×19 的方盒里，10px 实心 + 24% 光晕（PSD 拆层量的） */
+.ge-dot {
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%,
+    #8fcb55 0 calc(4.5 * var(--s)),
+    rgba(142, 203, 84, 0.24) calc(4.5 * var(--s)) calc(8.4 * var(--s)),
+    rgba(142, 203, 84, 0) calc(8.5 * var(--s)));
+}
+
+/* 照片上的角标：半透明深蓝胶囊（压在照片上，alpha 由图层反解：52.2%） */
+.ge-badge {
+  border-radius: calc(10 * var(--s));
+  background: rgba(15, 42, 67, 0.522);
+}
+
+/* 05 段的三个小方点：10×10，直角 */
+.ge-point {
+  background: #8dc63f;
+}
+
+/* 05c CTA 白卡：1200×110，四角直角、无投影 */
+.ge-cta-box {
+  background: #fff;
+}
+
+/* 05c CTA 按钮：200×50，四角直角（设计稿不带圆角） */
+.ge-btn {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc(var(--y) * var(--s));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+  background: var(--ge-orange);
+  color: #fff;
+  font-size: calc(15 * var(--s));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: pre;
+  transition: background var(--ge-hover-dur) var(--ge-ease),
+    transform 0.3s var(--ge-ease), box-shadow 0.3s var(--ge-ease);
+}
+
+.ge-btn:hover {
+  background: #ec6f0e;
+  transform: translateY(calc(-2 * var(--s)));
+  box-shadow: 0 calc(12 * var(--s)) calc(24 * var(--s)) calc(-10 * var(--s)) rgba(245, 124, 31, 0.7);
+}
+
+.ge-btn:active {
+  transform: none;
+}
+
+.ge-btn:focus-visible {
+  outline: 3px solid #1f2937;
+  outline-offset: 3px;
+}
+
+/* ---------- 区块入场：参数取自 :root（site.css 的 .reveal 只给默认 0.75s / 18px） ---------- */
+.ge .reveal {
+  transition-duration: var(--ge-reveal-dur);
+}
+
+.ge .reveal:not(.is-in) {
+  transform: translateY(var(--ge-reveal-shift));
+}
+
+/* ---------- 静态预览（截图 / 打印）：关掉一切动画 ---------- */
+html.ge-static .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* ---------- 响应式：版面按比例整体缩放，只收紧交互 ---------- */
+@media (max-width: 900px) {
+  .ge-btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ge-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,1323 @@
+@charset "UTF-8";
+
+/* =========================================================
+   特色模块1 · 飞盘规则课堂 —— 页面级布局样式
+   ---------------------------------------------------------
+   移动优先：360 起笔，按「内容自己需要多宽」逐级展开；
+   1440（90rem）为设计稿基准，锁定回 PSD 的像素几何。
+   只负责版式：颜色 / 图标 / 文案一律沿用原稿。
+   ========================================================= */
+
+/* 页面级流体刻度（间距、字号随视口平滑缩放） */
+:root {
+  --gutter: 1rem;
+  --sec-y: clamp(2.5rem, 5.6vw, 4.125rem);
+  --stack: clamp(1.5rem, 3.6vw, 2.5rem);
+  --h2-size: clamp(1.625rem, 0.95rem + 1.42vw, 2rem);
+  --sub-size: clamp(0.875rem, 0.83rem + 0.2vw, 1rem);
+}
+
+.container {
+  width: min(100% - var(--gutter) * 2, var(--container));
+}
+
+/* 平板起左右留白从 16 加到 24，正文行长更好读 */
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+
+/* ---------- 标题组：随断点平滑缩放，保持原有层级 ---------- */
+.h2 {
+  font-size: var(--h2-size);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.sub {
+  margin-top: clamp(0.5rem, 1.2vw, 0.8125rem);
+  font-size: var(--sub-size);
+  line-height: 1.55;
+}
+
+/* =========================================================
+   首屏
+   - 窄屏：文案在上、插画在下（竖排阅读顺序）
+   - ≥64rem：回到 1440×540 的整幅海报，按 s 等比缩放
+   ========================================================= */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+}
+
+.hero__inner {
+  order: 1;
+  position: relative;
+  z-index: 2;
+  width: min(100% - var(--gutter) * 2, var(--container));
+  margin-inline: auto;
+  padding-block: clamp(2rem, 6vw, 3.25rem) clamp(1.75rem, 5vw, 2.75rem);
+}
+
+.hero__eyebrow {
+  font-size: clamp(0.75rem, 0.71rem + 0.14vw, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--orange);
+  text-transform: uppercase;
+}
+
+.hero__title {
+  margin-top: clamp(0.5rem, 1.4vw, 0.75rem);
+  font-size: clamp(2.125rem, 1.1rem + 4.5vw, 3.25rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.hero__title em {
+  font-style: normal;
+  color: var(--orange);
+}
+
+.hero__sub {
+  margin-top: clamp(0.875rem, 2.2vw, 1.4375rem);
+  font-size: clamp(0.9375rem, 0.88rem + 0.3vw, 1.125rem);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--sub);
+}
+
+.hero .btn {
+  margin-top: clamp(1.5rem, 3.6vw, 2.75rem);
+}
+
+/* 插画：宽屏横向、窄屏回到 16:9，始终按 cover 裁切，不变形 */
+.hero__art {
+  order: 2;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: url("../../psd/hero-art.png") 66% 30% / cover no-repeat;
+}
+
+.hero__art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #fff 0%,
+    rgba(255, 255, 255, 0.5) 7%,
+    rgba(255, 255, 255, 0) 20%
+  );
+}
+
+.hero__fade {
+  display: none;
+}
+
+/* ≥48rem：平板横屏 / 小笔记本，插画压成宽幅条带，避免首屏过高 */
+@media (min-width: 48rem) {
+  .hero__art {
+    aspect-ratio: 24 / 9;
+  }
+}
+
+/* ≥64rem：整幅海报，1:1 还原 1440×540 */
+@media (min-width: 64rem) {
+  .hero {
+    --s: calc(min(100vw, 1440px) / 1440);
+    display: block;
+    width: min(100vw, 90rem);
+    height: auto;
+    aspect-ratio: 1440 / 540;
+    margin-inline: auto;
+    background: linear-gradient(
+      180deg,
+      #92d6fb 0%,
+      #a6dcfe 22%,
+      #b7e5fd 44%,
+      #c4e9fc 59%,
+      #d1eefe 74%,
+      #d7f2fd 89%,
+      #e1f3fd 100%
+    );
+  }
+
+  .hero__art {
+    position: absolute;
+    inset: 0;
+    order: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    background-position: right bottom;
+    background-size: 100% 100%;
+  }
+
+  .hero__art::before {
+    display: none;
+  }
+
+  .hero__fade {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    background: url("../../psd/hero-fade.png") left top / auto 100% no-repeat;
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    width: calc(1240 * var(--s));
+    padding: calc(107 * var(--s)) 0 0 calc(20 * var(--s));
+  }
+
+  .hero__eyebrow {
+    font-size: calc(12 * var(--s));
+    line-height: 1;
+    letter-spacing: calc(0.6 * var(--s));
+  }
+
+  .hero__title {
+    margin-top: calc(12 * var(--s));
+    font-size: calc(56 * var(--s));
+    line-height: 1;
+  }
+
+  .hero__sub {
+    margin-top: calc(23 * var(--s));
+    font-size: calc(18 * var(--s));
+    line-height: 1.06;
+    letter-spacing: calc(0.6 * var(--s));
+  }
+
+  .hero .btn {
+    gap: calc(10 * var(--s));
+    width: calc(170 * var(--s));
+    height: calc(50 * var(--s));
+    margin-top: calc(44 * var(--s));
+    padding-left: calc(26 * var(--s));
+    border-radius: calc(3 * var(--s));
+    font-size: calc(17 * var(--s));
+    letter-spacing: calc(1 * var(--s));
+  }
+
+  .hero .btn svg {
+    width: calc(20 * var(--s));
+    height: calc(8 * var(--s));
+  }
+}
+
+/* =========================================================
+   比赛场地图解
+   ========================================================= */
+.sec-field {
+  padding-block: var(--sec-y);
+  background: var(--sec);
+}
+
+.field {
+  display: grid;
+  gap: var(--stack);
+}
+
+.defs {
+  display: grid;
+  gap: clamp(0.75rem, 2.2vw, 1.75rem);
+  margin-top: clamp(1.25rem, 3.4vw, 3.0625rem);
+}
+
+.defs li {
+  font-size: clamp(0.8125rem, 0.79rem + 0.14vw, 0.875rem);
+  line-height: 1.65;
+  color: var(--gray-2);
+}
+
+/* 统计卡：手机先做「数值 + 说明」的横条，够宽再变三张卡片 */
+.stats {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: clamp(1.25rem, 3.4vw, 2.125rem);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.5rem;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.stat__num {
+  font-size: clamp(1.25rem, 1.16rem + 0.42vw, 1.5rem);
+  line-height: 1;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.stat__label {
+  margin-top: 0;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--gray);
+  text-align: right;
+}
+
+/* 场地图：手机居中，够宽后贴右 */
+.field__art {
+  justify-self: center;
+  width: min(100%, 12.875rem);
+  margin-top: 0;
+}
+
+.field__art img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 206 / 400;
+}
+
+@media (min-width: 34rem) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .stat {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 5.5rem;
+    height: auto;
+    padding: 1rem 1.25rem;
+  }
+
+  .stat__label {
+    margin-top: 0;
+    padding-bottom: 0;
+    text-align: left;
+  }
+}
+
+/* ≥48rem：图与文并排（内容需要 ≈206 + 400 才成立） */
+@media (min-width: 48rem) {
+  .field {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 12.875rem);
+    align-items: start;
+    column-gap: var(--stack);
+  }
+
+  .field__art {
+    justify-self: end;
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   基础比赛规则
+   ========================================================= */
+.sec-rules {
+  padding-block: var(--sec-y) 0;
+}
+
+.rules {
+  display: grid;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  margin-top: clamp(1.5rem, 3.6vw, 2.5625rem);
+}
+
+/* 卡片内容改回文档流：换行、增减行数都不会再挤压或溢出 */
+.rule {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1rem, 2.6vw, 1.625rem) clamp(1rem, 2.6vw, 1.5rem)
+    clamp(1.5rem, 3vw, 2rem);
+  background: var(--card);
+  border-radius: 8px;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+/* 卡片插画：保持原生比例，窄卡片时只缩不拉；
+   原稿里四张插图在 290 卡片内都是横向居中的，这里沿用 */
+.rule img {
+  position: static;
+  align-self: center;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 12.5rem);
+  margin: 0;
+}
+
+.rule:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px -18px rgba(31, 74, 128, 0.35);
+}
+
+.rule__title {
+  position: static;
+  margin-top: clamp(1rem, 2.4vw, 1.5rem);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.rule__desc {
+  position: static;
+  margin-top: 0.5rem;
+  font-size: clamp(0.8125rem, 0.79rem + 0.14vw, 0.875rem);
+  line-height: 1.6;
+  color: var(--gray);
+}
+
+@media (min-width: 34rem) {
+  .rules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ≥64rem：四张卡片需要 4×14rem + 间距才排得开 */
+@media (min-width: 64rem) {
+  .rules {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   常见犯规判罚
+   ========================================================= */
+.sec-fouls {
+  padding-block: var(--sec-y);
+}
+
+.fouls {
+  display: grid;
+  gap: var(--stack);
+}
+
+.foul-grid {
+  display: grid;
+  margin-top: clamp(1.25rem, 3.2vw, 1.875rem);
+}
+
+/* 行高随文字自适应，说明再长也只是换行，不再被 46px 裁掉 */
+.foul {
+  display: grid;
+  grid-template-columns: 0.5625rem minmax(0, 6.25rem) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 0.75rem;
+  height: auto;
+  padding-block: clamp(0.6rem, 1.6vw, 0.75rem);
+  font-size: clamp(0.75rem, 0.72rem + 0.16vw, 0.8125rem);
+  line-height: 1.45;
+}
+
+.foul::before {
+  content: "";
+  width: 0.5625rem;
+  height: 0.5625rem;
+  margin-top: 0.375rem;
+  background: var(--orange);
+}
+
+.foul__name {
+  font-size: clamp(0.8125rem, 0.79rem + 0.14vw, 0.9375rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--nav);
+}
+
+.foul__desc {
+  line-height: 1.45;
+  color: var(--gray);
+}
+
+.foul-fig {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  width: auto;
+  margin-top: 0;
+}
+
+.foul-fig img {
+  flex: 0 0 auto;
+  width: auto;
+  height: clamp(4.5rem, 11vw, 8.125rem);
+  margin-left: 0;
+}
+
+.foul-fig figcaption {
+  margin-top: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--gray);
+  text-align: left;
+}
+
+@media (min-width: 34rem) {
+  .foul-fig figcaption {
+    max-width: 15rem;
+  }
+}
+
+/* ≥48rem：两条判罚并排（每条 ≈ 300 才不挤） */
+@media (min-width: 48rem) {
+  .foul-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2.6vw, 2rem);
+  }
+
+  .foul {
+    grid-template-columns: 0.5625rem minmax(0, 5.75rem) minmax(0, 1fr);
+    align-items: center;
+    padding-block: 0.5rem;
+  }
+
+  .foul::before {
+    margin-top: 0;
+  }
+}
+
+/* ≥64rem：图回到右侧单列 */
+@media (min-width: 64rem) {
+  .fouls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 11.125rem);
+    align-items: start;
+  }
+
+  .foul-fig {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    text-align: center;
+  }
+
+  .foul-fig figcaption {
+    margin-top: 1.25rem;
+    text-align: center;
+  }
+}
+
+/* =========================================================
+   场上手势图解
+   六个手势做成一张「信号表」：每格一个固定图位，
+   图统一按高度缩放并居中，名称在格内对齐，形成稳定的网格节奏。
+   ========================================================= */
+.sec-gestures {
+  padding-block: var(--sec-y);
+  background: var(--sec);
+}
+
+/* 白底插图（手势 / 规则插图 / 裁判）融进所在底色，去掉白色方块 */
+.blend {
+  mix-blend-mode: multiply;
+}
+
+.gestures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 4.5vw, 2.25rem) clamp(0.5rem, 2vw, 1.5rem);
+  margin-top: clamp(1.5rem, 3.2vw, 2.25rem);
+}
+
+.gest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: end;
+  row-gap: 0.5rem;
+  height: auto;
+  padding-left: 0;
+  column-gap: 0;
+  text-align: center;
+}
+
+.gest__art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+}
+
+.gest img {
+  display: block;
+  width: 100%;
+  height: clamp(5rem, 19vw, 7.25rem);
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.4s var(--ease);
+}
+
+.gest:hover img {
+  transform: translateY(-4px);
+}
+
+.gest__label {
+  margin-top: 0;
+  font-size: clamp(0.8125rem, 0.79rem + 0.16vw, 0.9375rem);
+  line-height: 1.3;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+@media (min-width: 34rem) {
+  .gestures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4.5vw, 2.75rem) clamp(1rem, 3vw, 2rem);
+  }
+
+  .gest img {
+    height: clamp(6rem, 10.5vw, 7.5rem);
+  }
+}
+
+/* ≥64rem：图在左、名称在右；图位固定 8.5rem，六条名称纵向对齐 */
+@media (min-width: 64rem) {
+  .gestures {
+    gap: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .gest {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    justify-items: start;
+    align-items: center;
+    align-content: center;
+    column-gap: clamp(0.5rem, 1.6vw, 1rem);
+    row-gap: 0;
+    text-align: left;
+  }
+
+  .gest__art {
+    width: 8.5rem;
+  }
+
+  .gest img {
+    height: 7.5rem;
+  }
+}
+
+/* =========================================================
+   飞盘精神
+   全尺寸共用同一张「三卡围飞盘」构图，按容器等比缩放；
+   卡片内的 9.5px 小字只在拼贴够大（≥544px 容器）时出现。
+   ========================================================= */
+.sec-spirit {
+  padding-block: var(--sec-y) 0;
+}
+
+.spirit {
+  display: grid;
+  gap: var(--stack);
+}
+
+.spirit__left {
+  min-width: 0;
+}
+
+.spirit__stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 38.5rem;
+  aspect-ratio: 616 / 472;
+  margin: clamp(1.25rem, 3.4vw, 2.1875rem) auto 0;
+  container-type: inline-size;
+}
+
+.spirit__disc {
+  position: absolute;
+  left: 35.7%;
+  top: 41.3%;
+  z-index: 4;
+  width: 30.8%;
+  margin: 0;
+}
+
+.spirit__disc img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 190 / 155;
+}
+
+.s-card {
+  position: absolute;
+  inset: auto;
+  height: auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  border-radius: 0;
+}
+
+.s-card--respect {
+  left: 32.3%;
+  top: 0;
+  width: 36%;
+  aspect-ratio: 222 / 188;
+  background-image: url("../../psd/card-respect.png");
+}
+
+.s-card--talk {
+  left: 0;
+  top: 52.5%;
+  width: 40.9%;
+  aspect-ratio: 252 / 222;
+  z-index: 2;
+  background-image: url("../../psd/card-talk.png");
+}
+
+.s-card--self {
+  left: 59.7%;
+  top: 54%;
+  width: 40.3%;
+  aspect-ratio: 248 / 217;
+  z-index: 2;
+  background-image: url("../../psd/card-self.png");
+}
+
+.s-card__text {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  transform-origin: 50% 50%;
+}
+
+.s-card--talk .s-card__text {
+  transform: rotate(-10deg);
+}
+
+.s-card--self .s-card__text {
+  transform: rotate(8deg);
+}
+
+/* 卡片标题始终保留（缩到 12px 也读得清）；
+   9.5px 的说明只在拼贴够大时出现，否则它只是噪点 */
+.s-card__title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 60%;
+  font-size: clamp(0.75rem, 2.27cqw, 0.875rem);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.s-card--talk .s-card__title {
+  top: 53.6%;
+}
+
+.s-card--self .s-card__title {
+  top: 50.2%;
+}
+
+.s-card__desc {
+  display: none;
+}
+
+@container (min-width: 34rem) {
+  .s-card__desc {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 72.3%;
+    font-size: max(0.625rem, 1.54cqw);
+    line-height: 1.45;
+    color: var(--gray-3);
+  }
+
+  .s-card--talk .s-card__desc {
+    top: 64%;
+  }
+
+  .s-card--self .s-card__desc {
+    top: 60.8%;
+  }
+}
+
+.spirit__body {
+  padding-top: 0;
+  min-width: 0;
+}
+
+/* 原文里的硬换行只服务于 1440 版面，窄屏交给文本自然回流 */
+.spirit__lead {
+  width: auto;
+  max-width: 34rem;
+  font-size: clamp(0.8125rem, 0.79rem + 0.14vw, 0.875rem);
+  line-height: 1.7;
+  color: var(--gray-2);
+  text-indent: 2em;
+}
+
+.spirit__lead br {
+  display: none;
+}
+
+.spirit-list {
+  display: grid;
+  gap: clamp(1.125rem, 3vw, 1.875rem);
+  margin-top: clamp(1.5rem, 4vw, 3.375rem);
+}
+
+.spirit-list li {
+  display: grid;
+  grid-template-columns: 0.625rem minmax(0, 1fr);
+  column-gap: 0.875rem;
+  padding-left: 0;
+}
+
+.spirit-list li::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-top: 0.1875rem;
+  background: var(--green);
+}
+
+.spirit-list__title {
+  font-size: clamp(0.875rem, 0.85rem + 0.14vw, 0.9375rem);
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.spirit-list__desc {
+  margin-top: 0.5rem;
+  font-size: clamp(0.75rem, 0.72rem + 0.16vw, 0.78125rem);
+  line-height: 1.6;
+  color: var(--gray-3);
+}
+
+.note {
+  height: auto;
+  margin-top: clamp(1.75rem, 4vw, 2.4375rem);
+  padding: clamp(1.125rem, 3vw, 1.6875rem) clamp(1rem, 3vw, 2.8125rem)
+    clamp(1.125rem, 3vw, 1.5rem);
+  background: var(--note-bg);
+  border-radius: 0.25rem;
+}
+
+.note__title {
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--note-title);
+  letter-spacing: 0.03em;
+}
+
+.note__desc {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--note-desc);
+}
+
+/* ≥48rem：三条精神并排，正文吃满整幅宽度，不再左侧一条窄栏 */
+@media (min-width: 48rem) {
+  .spirit-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 3vw, 2rem);
+  }
+}
+
+/* 64–81.99rem：标题让到左、拼贴贴右，合成一段横向版面
+   （≥82rem 时交还给 PSD 的两栏几何） */
+@media (min-width: 64rem) and (max-width: 81.99rem) {
+  .spirit__left {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 38.5rem);
+    grid-template-rows: min-content 1fr;
+    align-items: start;
+    column-gap: clamp(2rem, 3vw, 2.5rem);
+  }
+
+  .spirit__left > .h2 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .spirit__left > .sub {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .spirit__left > .spirit__stage {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
+
+  .spirit__lead {
+    max-width: 36rem;
+  }
+
+  .note {
+    border-radius: 0;
+  }
+}
+
+/* ≥82rem：616 + 560 + 间距 = 1216，两栏并行 */
+@media (min-width: 82rem) {
+  .spirit {
+    grid-template-columns: minmax(0, 38.5rem) minmax(0, 35rem);
+    justify-content: space-between;
+    gap: clamp(2rem, 3vw, 2.5rem);
+  }
+
+  .spirit__left {
+    display: block;
+  }
+
+  .spirit-list {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .spirit__body {
+    padding-top: 5.75rem;
+  }
+
+  .spirit__lead {
+    max-width: 23.75rem;
+  }
+
+  .spirit__lead br {
+    display: inline;
+  }
+}
+
+/* =========================================================
+   ≥90rem（1440）：回到 PSD 像素几何，作为设计基准
+   ========================================================= */
+@media (min-width: 90rem) {
+  :root {
+    --gutter: 1.5rem;
+  }
+
+  .h2 {
+    font-size: 32px;
+    line-height: 1;
+  }
+
+  .sub {
+    margin-top: 13px;
+    font-size: 16px;
+    line-height: 1.06;
+  }
+
+  /* 首屏已在 ≥64rem 锁定 */
+
+  .sec-field {
+    padding: 46px 0 10px;
+  }
+
+  .field {
+    grid-template-columns: minmax(0, 820px) 206px;
+    justify-content: space-between;
+    align-items: start;
+    padding-right: 74px;
+    gap: 0;
+  }
+
+  .defs {
+    gap: 28px;
+    margin-top: 49px;
+  }
+
+  .defs li {
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, 240px);
+    gap: 20px;
+    margin-top: 34px;
+  }
+
+  .stat {
+    display: block;
+    height: 92px;
+    padding: 16px 20px 18px;
+    min-height: 0;
+  }
+
+  .stat__num {
+    font-size: 24px;
+  }
+
+  .stat__label {
+    margin-top: 22px;
+    padding-bottom: 0;
+    font-size: 12px;
+    line-height: 1;
+    text-align: left;
+  }
+
+  .field__art {
+    justify-self: auto;
+    width: 206px;
+    margin-top: 14px;
+  }
+
+  .field__art img {
+    width: 206px;
+    height: 400px;
+  }
+
+  .sec-rules {
+    padding: 28px 0 0;
+  }
+
+  .rules {
+    grid-template-columns: repeat(4, 290px);
+    gap: 20px;
+    justify-content: center;
+    margin-top: 41px;
+  }
+
+  .rule {
+    display: block;
+    position: relative;
+    height: 280px;
+    padding: 0;
+  }
+
+  .rule img {
+    position: absolute;
+    top: 26px;
+    height: auto;
+  }
+
+  .rule:nth-child(1) img {
+    left: 25px;
+    width: 200px;
+  }
+  .rule:nth-child(2) img {
+    left: 60px;
+    width: 140px;
+  }
+  .rule:nth-child(3) img {
+    left: 57px;
+    width: 144px;
+  }
+  .rule:nth-child(4) img {
+    left: 38px;
+    width: 178px;
+  }
+
+  .rule__title {
+    position: absolute;
+    left: 24px;
+    top: 138px;
+    margin: 0;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .rule__desc {
+    position: absolute;
+    left: 24px;
+    top: 178px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .sec-fouls {
+    padding: 66px 0 38px;
+  }
+
+  .fouls {
+    grid-template-columns: minmax(0, 1fr) 178px;
+    align-items: start;
+    padding-right: 99px;
+    gap: 0;
+  }
+
+  .foul-grid {
+    grid-template-columns: 460px 1fr;
+    column-gap: 0;
+    margin-top: 30px;
+  }
+
+  .foul {
+    grid-template-columns: 22px 118px 1fr;
+    align-items: center;
+    height: 62px;
+    padding-block: 0;
+    column-gap: 0;
+    font-size: 13px;
+    line-height: 1;
+  }
+
+  .foul::before {
+    width: 9px;
+    height: 9px;
+    margin-top: 0;
+  }
+
+  .foul__name {
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .foul__desc {
+    line-height: 1;
+  }
+
+  .foul-fig {
+    display: block;
+    width: 178px;
+    margin-top: 61px;
+    text-align: center;
+  }
+
+  .foul-fig img {
+    width: 119px;
+    height: 130px;
+    margin-left: 16px;
+  }
+
+  .foul-fig figcaption {
+    max-width: none;
+    margin-top: 22px;
+    font-size: 12px;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .sec-gestures {
+    height: 380px;
+    padding: 38px 0 0;
+  }
+
+  .gestures {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 0;
+    margin-top: 10px;
+    row-gap: 0;
+  }
+
+  .gest {
+    display: flex;
+    align-items: flex-start;
+    height: 141px;
+    padding-left: 0;
+    column-gap: 0;
+  }
+
+  .gest__art {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: flex-start;
+    width: auto;
+  }
+
+  .gest img {
+    display: block;
+    height: 130px;
+    width: auto;
+  }
+
+  .gest__label {
+    margin-top: 81px;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .gest:nth-child(n + 4) .gest__label {
+    margin-top: 50px;
+  }
+
+  .gest:nth-child(1) .gest__art,
+  .gest:nth-child(4) .gest__art {
+    width: 135px;
+  }
+
+  .gest:nth-child(1) img {
+    margin-top: 14px;
+  }
+  .gest:nth-child(2) img {
+    margin-top: 9px;
+  }
+  .gest:nth-child(6) img {
+    margin-top: 5px;
+  }
+  .gest:nth-child(2) .gest__art,
+  .gest:nth-child(5) .gest__art {
+    width: 139px;
+  }
+  .gest:nth-child(3) .gest__art,
+  .gest:nth-child(6) .gest__art {
+    width: 196px;
+  }
+
+  .gest:nth-child(2),
+  .gest:nth-child(5) {
+    padding-left: 26px;
+  }
+
+  .gest:nth-child(3),
+  .gest:nth-child(6) {
+    padding-left: 31px;
+  }
+
+  .sec-spirit {
+    padding: 39px 0 2px;
+  }
+
+  .spirit {
+    grid-template-columns: 616px 560px;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .spirit__stage {
+    max-width: none;
+    width: 616px;
+    height: 472px;
+    margin: 35px 0 0 -44px;
+    aspect-ratio: auto;
+  }
+
+  .spirit__disc {
+    left: 220px;
+    top: 195px;
+    width: 190px;
+  }
+
+  .s-card {
+    border-radius: 0;
+  }
+
+  .s-card--respect {
+    left: 199px;
+    top: 0;
+    width: 222px;
+    aspect-ratio: auto;
+    height: 188px;
+  }
+
+  .s-card--talk {
+    left: 0;
+    top: 248px;
+    width: 252px;
+    aspect-ratio: auto;
+    height: 222px;
+  }
+
+  .s-card--self {
+    left: 368px;
+    top: 255px;
+    width: 248px;
+    aspect-ratio: auto;
+    height: 217px;
+  }
+
+  .s-card__title {
+    top: 113px;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .s-card--respect .s-card__title {
+    top: 113px;
+  }
+  .s-card--respect .s-card__desc {
+    top: 136px;
+  }
+  .s-card--talk .s-card__title {
+    top: 119px;
+  }
+  .s-card--talk .s-card__desc {
+    top: 142px;
+  }
+  .s-card--self .s-card__title {
+    top: 109px;
+  }
+  .s-card--self .s-card__desc {
+    top: 132px;
+  }
+
+  .s-card__desc {
+    top: 136px;
+    font-size: 9.5px;
+    line-height: 14px;
+  }
+
+  .spirit__body {
+    padding-top: 92px;
+  }
+
+  .spirit__lead {
+    width: 380px;
+    max-width: 380px;
+    font-size: 14px;
+    line-height: 21.3px;
+    text-indent: 28px;
+  }
+
+  .spirit-list {
+    gap: 30px;
+    margin-top: 54px;
+  }
+
+  .spirit-list li {
+    column-gap: 14px;
+    padding-left: 20px;
+  }
+
+  .spirit-list__title {
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .spirit-list__desc {
+    margin-top: 9px;
+    font-size: 12.5px;
+    line-height: 1.1;
+  }
+
+  .spirit-list li::before {
+    margin-top: 3px;
+  }
+
+  .note {
+    height: 100px;
+    margin-top: 39px;
+    padding: 27px 45px 36px;
+    border-radius: 0;
+  }
+
+  .note__title {
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: 0.5px;
+  }
+
+  .note__desc {
+    margin-top: 9px;
+    font-size: 12px;
+    line-height: 1;
+  }
+}
